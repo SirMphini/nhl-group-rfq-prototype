@@ -35,7 +35,15 @@ h2.big{font-size:clamp(36px,4.8vw,72px);line-height:1.02;letter-spacing:-.035em}
 nav.top.dark{background:#080808e8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ink-5)}
 .pblur{transition:opacity .4s}.pblur.off{opacity:0}
 .stage{position:absolute;right:max(50px,calc((100vw - 1240px)/2 + 50px));top:170px;width:300px;z-index:2;translate:0 0;pointer-events:none}
-@media(max-width:1000px){.stage{display:none}.hero .wrap{padding-top:120px}}
+@media(max-width:1000px){
+ .hero{display:flex;flex-direction:column;min-height:0;padding:128px 20px 40px}
+ .hero .wrap{display:contents}
+ .hero h1{order:1;margin-bottom:18px}.hero .lead{order:2;font-size:15px;margin-bottom:20px}.hero .cta{order:3;margin-bottom:40px}.hero .meta{order:5;margin-top:90px}
+ #herocta{display:flex;flex-wrap:wrap;gap:12px}#herocta .btn{margin-left:0!important}
+ .stage{order:4;position:relative;right:auto;top:auto;width:min(310px,calc(100% - 60px));margin:0 auto;translate:none!important}
+ .hscreen{height:410px}
+ .fl.n{right:-14px;top:-40px;width:150px;padding:11px 13px}.fl.k{left:-14px;bottom:-62px;width:170px}
+ .fl b{font-size:22px}}
 .hphone{background:#050505;border:1px solid var(--ink-6);border-radius:34px;padding:9px;box-shadow:0 40px 90px -20px #000,0 0 0 1px #ffffff08 inset}
 .hscreen{background:#0b141a;border-radius:26px;overflow:hidden;height:430px;display:flex;flex-direction:column}
 .hscreen header{background:#1f2c34;padding:11px 13px;display:flex;gap:9px;align-items:center;font:600 13px "Bai Jamjuree"}
