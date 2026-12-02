@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hosted checkout (simulation)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="co" id="co"><div class="sim">SIMULATED hosted checkout. No real payment. Do not enter real card details.</div>
+<div id="view"></div></div>
+<script src="shared.js"></script>
+<script>
+const q=new URLSearchParams(location.search),oid=(q.get('order')||'').replace(/[^\w-]/g,'');
+const o=DB.orders.find(x=>x.id===oid),v=$('#view');
+function show(){
+ if(!o){v.innerHTML='<div class="bd"><h3>Order not found</h3><p class="muted">This demo keeps orders in your browser. Open the checkout link in the same browser you placed the order in.</p><a class="btn btn--y" href="app.html#orders"><span class="btn__label">Back to console</span></a></div>';return}
+ const t=orderTotal(o);
+ if(o.stage>=1){v.innerHTML=`<div class="bd" style="text-align:center"><div class="av" style="margin:auto;width:56px;height:56px">${ic('check')}</div><h3>Payment received</h3><p>${R(t)} for ${o.id}</p><p class="muted">Reference ${esc(o.pay.ref)}. The order is now with the vendor. Return to the console to track it.</p><a class="btn btn--y" href="app.html#orders"><span class="btn__label">Back to console</span></a></div>`;return}
+ v.innerHTML=`<div class="h"><small class="muted">AutoHubZA marketplace order ${o.id}</small><b>${R(t)}</b><span class="muted">Includes VAT of ${R(t*VAT/(1+VAT))}. ${o.lines.length} item(s) from ${new Set(o.lines.map(l=>l.vid)).size} vendor(s).</span></div>
+ <form class="bd" id="f"><div><label>Pay with</label><select><option>Card</option><option>Instant EFT</option></select></div>
+ <div><label>Card number</label><input value="4000 0000 0000 0000" inputmode="numeric" autocomplete="off"></div>
+ <div class="fg"><div><label>Expiry</label><input value="12/30"></div><div><label>CVV</label><input value="000"></div></div>
+ <button class="btn btn--y" style="justify-content:center"><span class="btn__label">Pay ${R(t)}</span></button>
+ <p class="muted" style="text-align:center">Payment happens on this page, separate from the chat. Card details are never sent to the chatbot or stored.</p></form>`;
+ $('#f').onsubmit=e=>{e.preventDefault();v.innerHTML='<div class="bd"><div class="spin"></div><p style="text-align:center" class="muted">Processing</p></div>';
+  setTimeout(()=>{load();const x=DB.orders.find(z=>z.id===oid);if(x&&x.stage<1){x.stage=1;x.pay={ref:'SIM-'+Math.random().toString(36).slice(2,9).toUpperCase(),ts:Date.now()};save()}Object.assign(o,x);show()},1500)};
+}
+show();
+</script></body></html>

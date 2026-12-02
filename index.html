@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NHL Group | Working prototype for RFQ AHZ/ICT/2026/001</title>
+<meta name="description" content="Interactive prototype by NHL Group for the AutoHubZA Township Enterprise Digital Ecosystem RFQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="notice">Prototype prepared by NHL Group (Pty) Ltd in response to RFQ AHZ/ICT/2026/001. Sample data only. No real payments are processed.</div>
+<div class="pblur" aria-hidden="true"><i style="--b:.28125px;--m:0%"></i><i style="--b:.5625px;--m:12.5%"></i><i style="--b:1.125px;--m:25%"></i><i style="--b:2.25px;--m:37.5%"></i><i style="--b:4.5px;--m:50%"></i><i style="--b:9px;--m:62.5%"></i><i style="--b:18px;--m:75%"></i><i style="--b:36px;--m:87.5%"></i></div>
+<nav class="top"><div class="wrap"><a class="logo" href="#top"><img src="assets/logo.png" alt="AutoHubZA, Township Enterprise Digital Ecosystem"></a>
+<div class="links"><a class="l" href="#try">Try it</a><a class="l" href="#coverage">RFQ coverage</a><a class="l" href="#arch">Architecture</a><span id="navcta"></span></div></div></nav>
+
+<header class="hero" id="top"><div class="scrim"></div><div class="wrap">
+<div class="chip rise"><i></i>Working prototype by NHL Group</div>
+<h1 data-reveal>Power your township enterprise ecosystem</h1>
+<p class="lead rise">Not slides. A working slice of the platform you asked for: enterprise onboarding, a multi-vendor marketplace, a WhatsApp ordering assistant, hosted-checkout payments, order tracking and live reporting.</p>
+<div class="cta rise"><span id="herocta"></span><a class="btn btn--k" href="#coverage"><span class="btn__label" data-scramble>RFQ coverage</span></a></div>
+</div></header>
+
+<section class="sec" style="padding-bottom:40px"><div class="wrap">
+<div class="eyebrow">Built to your numbers</div>
+<h2 data-reveal>We designed this prototype around the scale and service levels in the RFQ.</h2>
+<div class="stats">
+<div class="stat rise"><b data-count="5000" data-suf="+">5,000+</b><span>Initial enterprises (RFQ section 6)</span></div>
+<div class="stat rise"><b data-count="100000" data-suf="+">100,000+</b><span>Long-term scalability target</span></div>
+<div class="stat rise"><b data-count="99.9" data-suf="%" data-dec="1">99.9%</b><span>Proposed monthly availability</span></div>
+<div class="stat rise"><b data-count="9">9</b><span>Provinces, national scope</span></div></div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><ul id="tk"></ul></div>
+
+<section class="sec" id="try"><div class="wrap">
+<div class="eyebrow">Try it yourself</div>
+<h2 data-reveal>Six working modules, one connected data flow</h2>
+<p class="lead rise" style="margin-top:14px">Everything below shares one data store. Place an order on WhatsApp, pay on the hosted checkout, then watch it appear in orders, finance and the dashboard.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="sec light" id="coverage"><div class="wrap">
+<div class="eyebrow" style="color:#080808">RFQ section 3 and 16</div>
+<h2 data-reveal>Module coverage and honest status</h2>
+<p class="lead rise" style="margin:14px 0 30px">Every functional module in the RFQ, the phase it falls in under section 11, and what you can see working today. This mirrors the response matrix format in section 16.</p>
+<div class="tbl rise"><table><thead><tr><th>Ref</th><th>Module</th><th>RFQ phase</th><th>In this prototype</th></tr></thead><tbody id="cov"></tbody></table></div>
+<p class="muted" style="margin-top:14px;color:#5C5C5C">"Working" means interactive in this prototype using sample data and a simulated gateway. Everything else is covered in the technical proposal and priced separately.</p>
+</div></section>
+
+<section class="sec" id="arch"><div class="wrap">
+<div class="eyebrow">RFQ section 5</div>
+<h2 data-reveal>API-first, multi-tenant architecture</h2>
+<p class="lead rise" style="margin-top:14px">This prototype runs entirely in your browser so you can open it with no setup. In production the same flows run on the architecture below.</p>
+<div class="arch rise"><svg viewBox="0 0 1100 420" role="img" aria-label="Architecture diagram: channels, API gateway, domain services, data and integrations">
+<style>.bx{fill:#1F1F1F;stroke:#2B2B2B}.yb{fill:#FED004}.t{font:600 14px 'Bai Jamjuree',sans-serif;fill:#EDEDED}.s{font:400 12px Inter,sans-serif;fill:#A1A1A1}.k{font:600 14px 'Bai Jamjuree',sans-serif;fill:#080808}.ln{stroke:#FED004;stroke-width:1.5;fill:none}</style>
+<text class="s" x="20" y="24">CHANNELS</text>
+<rect class="bx" x="20" y="36" width="190" height="52" rx="10"/><text class="t" x="36" y="68">Web and PWA</text>
+<rect class="bx" x="20" y="100" width="190" height="52" rx="10"/><text class="t" x="36" y="132">WhatsApp Business</text>
+<rect class="bx" x="20" y="164" width="190" height="52" rx="10"/><text class="t" x="36" y="196">Android and iOS</text>
+<rect class="bx" x="20" y="228" width="190" height="52" rx="10"/><text class="t" x="36" y="260">Vendor and driver apps</text>
+<path class="ln" d="M210 62H270M210 126H270M210 190H270M210 254H270M270 62V254"/>
+<rect class="yb" x="270" y="120" width="150" height="76" rx="12"/><text class="k" x="290" y="152">API gateway</text><text class="k" x="290" y="172" style="font-weight:500;font-size:12px">Auth, SSO, MFA, rate limits</text>
+<path class="ln" d="M420 158H470"/>
+<text class="s" x="470" y="24">DOMAIN SERVICES (MODULAR)</text>
+<g><rect class="bx" x="470" y="36" width="170" height="44" rx="10"/><text class="t" x="486" y="63">Onboarding</text>
+<rect class="bx" x="650" y="36" width="170" height="44" rx="10"/><text class="t" x="666" y="63">Commerce</text>
+<rect class="bx" x="470" y="90" width="170" height="44" rx="10"/><text class="t" x="486" y="117">Orders</text>
+<rect class="bx" x="650" y="90" width="170" height="44" rx="10"/><text class="t" x="666" y="117">Finance</text>
+<rect class="bx" x="470" y="144" width="170" height="44" rx="10"/><text class="t" x="486" y="171">CRM and messaging</text>
+<rect class="bx" x="650" y="144" width="170" height="44" rx="10"/><text class="t" x="666" y="171">Inventory, delivery</text>
+<rect class="bx" x="470" y="198" width="170" height="44" rx="10"/><text class="t" x="486" y="225">Learning, funding</text>
+<rect class="bx" x="650" y="198" width="170" height="44" rx="10"/><text class="t" x="666" y="225">Reporting and BI</text></g>
+<path class="ln" d="M820 140H860M860 80V300"/>
+<text class="s" x="880" y="24">DATA AND OPERATIONS</text>
+<rect class="bx" x="880" y="36" width="200" height="52" rx="10"/><text class="t" x="896" y="60">Tenant-isolated DB</text><text class="s" x="896" y="78">Encrypted at rest</text>
+<rect class="bx" x="880" y="100" width="200" height="52" rx="10"/><text class="t" x="896" y="124">Document store</text><text class="s" x="896" y="142">CIPC, SARS, B-BBEE</text>
+<rect class="bx" x="880" y="164" width="200" height="52" rx="10"/><text class="t" x="896" y="188">Queue and webhooks</text><text class="s" x="896" y="206">Async workflows</text>
+<rect class="bx" x="880" y="228" width="200" height="52" rx="10"/><text class="t" x="896" y="252">Logs, audit, backups</text><text class="s" x="896" y="270">RTO 4h, RPO 1h</text>
+<text class="s" x="20" y="326">EXTERNAL INTEGRATIONS</text>
+<g><rect class="bx" x="20" y="338" width="150" height="48" rx="10"/><text class="t" x="34" y="367">Payment gateway</text>
+<rect class="bx" x="182" y="338" width="150" height="48" rx="10"/><text class="t" x="196" y="367">WhatsApp Cloud API</text>
+<rect class="bx" x="344" y="338" width="150" height="48" rx="10"/><text class="t" x="358" y="367">Zoho CRM, Books</text>
+<rect class="bx" x="506" y="338" width="150" height="48" rx="10"/><text class="t" x="520" y="367">Couriers, maps, GPS</text>
+<rect class="bx" x="668" y="338" width="150" height="48" rx="10"/><text class="t" x="682" y="367">ID and CIPC checks</text>
+<rect class="bx" x="830" y="338" width="150" height="48" rx="10"/><text class="t" x="844" y="367">SMS, email, e-sign</text></g>
+</svg></div>
+</div></section>
+
+<section class="sec light"><div class="wrap">
+<div class="eyebrow" style="color:#080808">Track record</div>
+<h2 data-reveal>Delivered before: web, chatbots and hosted-checkout donations</h2>
+<p class="lead rise" style="margin:14px 0 24px">NHL Group built an integrated website with a website chatbot and a WhatsApp assistant that collects a donation amount and hands the donor to a hosted payment page. The WhatsApp ordering flow in this prototype uses the same hand-off pattern, so card details never touch the chat. Reference details are provided in the portfolio document.</p>
+</div></section>
+
+<section class="sec" style="background:radial-gradient(700px 300px at 50% 100%,#FED00433,transparent 70%),var(--ink-0)"><div class="wrap" style="text-align:center">
+<h2 data-reveal style="max-width:760px;margin:0 auto 20px">Open the console and run an order end to end</h2>
+<div class="rise"><span id="ctafoot"></span></div></div></section>
+
+<footer><div class="wrap">
+<p>NHL Group (Pty) Ltd. Prototype for RFQ AHZ/ICT/2026/001. AutoHubZA name and logo are used solely to identify the procurement this prototype responds to. All businesses, people, orders and prices shown are fictional sample data. The checkout is a simulation and is not connected to any payment provider.</p></div></footer>
+<script src="shared.js"></script>
+<script>
+const open=(l,c)=>arrowBtn(l,c,'href="app.html"');
+$('#navcta').innerHTML=arrowBtn('Open console','btn--g btn--s','href="app.html"');
+$('#herocta').innerHTML=open('Open the console','btn--y');$('#ctafoot').innerHTML=open('Open the console','btn--y');
+$('#tk').innerHTML=Array(2).fill(['Enterprise onboarding','Multi-vendor marketplace','WhatsApp ordering','Hosted checkout','Order tracking','Settlements','Live reporting','Role-based access'].map(t=>`<li>${t}</li>`).join('')).join('');
+const C=[['users','Enterprise onboarding','Register a business, run verification checks, detect duplicates, issue a unique ID.','#onboarding'],
+['store','Multi-vendor marketplace','Browse vendor catalogues, build a cart, split orders per vendor.','#market'],
+['chat','WhatsApp assistant','Browse, order and get a secure payment link in a chat. Includes isiZulu and human hand-off.','#whatsapp'],
+['box','Order management','Six-stage lifecycle from placement to proof of delivery.','#orders'],
+['card','Finance and settlements','Payments, VAT, platform commission and vendor payouts.','#finance'],
+['chart','Dashboard and roles','Admin, vendor and customer views over one tenant-aware data set.','#overview']];
+$('#cards').innerHTML=C.map(c=>`<a class="card rise" href="app.html${c[3]}"><div class="art"><svg viewBox="0 0 24 24">${P[c[0]]}</svg></div><div class="cap"><h3>${c[1]}</h3><p>${c[2]}</p></div></a>`).join('');
+const M=[['3.1','Enterprise onboarding','2 MVP','Working'],['3.2','Incubation and mentorship','3','Proposal'],['3.3','Buying consortium','4','Proposal'],['3.4','Multi-vendor commerce','2 MVP','Working'],['3.5','Website builder','3','Proposal'],['3.6','Learning management','3','Proposal'],['3.7','Market access and tenders','4','Proposal'],['3.8','Vendor management','2 MVP','Working (catalogue, vendor view)'],['3.9','Inventory and warehouses','4','Proposal'],['3.10','Last-mile delivery','4','Working (dispatch and proof of delivery stages)'],['3.11','Funding access','3','Proposal'],['3.12','Human resources','3','Proposal'],['3.13','CRM','2 MVP','Working (support tickets from WhatsApp)'],['3.14','WhatsApp Business','4','Working (simulated channel)'],['3.15','Digital marketing','4','Proposal'],['3.16','Order management','2 MVP','Working'],['3.17','Finance and transactions','2 MVP','Working (simulated gateway)'],['3.18','Compliance and formalisation','3','Working (document checklist, maturity score)'],['3.19','Shared facilities and assets','4','Proposal'],['3.20','Business intelligence and AI','2 to 5','Working (dashboards); AI in proposal'],['4','Roles and permissions','2 MVP','Working (3 role views)']];
+$('#cov').innerHTML=M.map(m=>`<tr><td>${m[0]}</td><td><b>${m[1]}</b></td><td>${m[2]}</td><td><span class="tag ${m[3].startsWith('Working')?'ok':'warn'}">${m[3].startsWith('Working')?'Working':'In proposal'}</span> <span class="muted" style="color:#5C5C5C">${m[3].startsWith('Working')&&m[3].length>7?m[3].slice(7):''}</span></td></tr>`).join('');
+initFx();
+$$('[data-count]').forEach(el=>{if(REDUCE)return;const end=+el.dataset.count,dec=+el.dataset.dec||0,suf=el.dataset.suf||'';
+ new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const st=performance.now();
+  const f=t=>{const p=Math.min((t-st)/1600,1),v=end*(1-Math.pow(1-p,3));el.textContent=v.toLocaleString('en-ZA',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe(el)});
+</script></body></html>

@@ -1,0 +1,174 @@
+/* AutoHubZA prototype console. Data layer is in shared.js (localStorage stands in for the API/database). */
+const TABS=[['overview','Dashboard','chart',['admin','vendor']],['onboarding','Onboarding','users',['admin']],['market','Marketplace','store',['admin','vendor','customer']],
+ ['whatsapp','WhatsApp','chat',['admin','customer']],['orders','Orders','box',['admin','vendor','customer']],['finance','Finance','card',['admin','vendor']]];
+const ROLES=[['admin','Platform admin'],['vendor','Vendor'],['customer','Customer']];
+const TITLES={overview:'Dashboard',onboarding:'Enterprise onboarding',market:'Multi-vendor marketplace',whatsapp:'WhatsApp Business',orders:'Order management',finance:'Finance and settlements'};
+let tab=(location.hash||'#overview').slice(1),cart=JSON.parse(sessionStorage.getItem('ahz_cart')||'[]'),cat='All';
+const V=$('#view');
+const comm=()=>DB.comm??COMM;
+const allowed=t=>TABS.find(x=>x[0]===t)?.[3].includes(DB.role);
+const vOrders=()=>DB.role==='vendor'?DB.orders.filter(o=>o.lines.some(l=>l.vid===DB.vendor)):DB.role==='customer'?DB.orders.filter(o=>!o.seed):DB.orders;
+const olines=o=>DB.role==='vendor'?o.lines.filter(l=>l.vid===DB.vendor):o.lines;
+const oTot=o=>olines(o).reduce((s,l)=>s+l.qty*l.price,0);
+const bars=(rows,max)=>`<div class="bars">${rows.map(([k,v])=>`<div><span>${esc(k)}</span><span class="b"><i style="width:${max?v/max*100:0}%"></i></span><b>${v}</b></div>`).join('')}</div>`;
+
+/* ---------- shell ---------- */
+function go(t){if(!allowed(t))t=TABS.find(x=>x[3].includes(DB.role))[0];tab=t;history.replaceState(null,'','#'+t);render()}
+function shell(){
+ $('#nav').innerHTML=TABS.filter(t=>t[3].includes(DB.role)).map(t=>`<button class="nv ${t[0]===tab?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span></button>`).join('');
+ $('#role').innerHTML=ROLES.map(r=>`<button class="${DB.role===r[0]?'on':''}" data-role="${r[0]}">${r[1]}</button>`).join('');
+ let vs=$('#vsel');if(DB.role==='vendor'){if(!vs){vs=document.createElement('select');vs.id='vsel';vs.style.width='auto';vs.setAttribute('aria-label','Vendor');$('#role').parentNode.prepend(vs);vs.onchange=()=>{DB.vendor=vs.value;save(true);render()}}
+  vs.innerHTML=VENDORS.map(v=>`<option value="${v.id}" ${v.id===DB.vendor?'selected':''}>${esc(v.name)}</option>`).join('')}else if(vs)vs.remove();
+ $('#title').textContent=TITLES[tab];$('#cartn').textContent=`Cart (${cart.reduce((s,c)=>s+c.qty,0)})`;
+ $('#cartbtn').style.display=DB.role==='vendor'?'none':'';
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const r=e.target.closest('[data-role]');if(r){DB.role=r.dataset.role;save(true);go(tab)}});
+function render(){shell();({overview:vOverview,onboarding:vOnboarding,market:vMarket,whatsapp:vWhatsApp,orders:vOrdersView,finance:vFinance})[tab]();initFx(V);drawCart()}
+function onSync(){const keep=document.activeElement;load();shell();drawCart();
+ if(tab==='onboarding')drawEnts();else if(tab==='whatsapp'){}else render();checkPaid()}
+bc&&(bc.onmessage=onSync);addEventListener('storage',e=>{if(e.key==='ahz_v2')onSync()});addEventListener('hashchange',()=>go(location.hash.slice(1)||'overview'));
+
+/* ---------- dashboard ---------- */
+function vOverview(){
+ const os=vOrders(),paid=os.filter(o=>o.stage>=1),gmv=paid.reduce((s,o)=>s+oTot(o),0),vendor=DB.role==='vendor';
+ const k=vendor?[['Orders',os.length,'containing your items'],['Paid orders',paid.length,''],['Gross sales',R(gmv),'incl. VAT'],['Net after commission',R(gmv*(1-comm())),`commission ${(comm()*100).toFixed(1)}%`]]
+ :[['Registered enterprises',DB.ents.length,'of 5,000+ initial target'],['Awaiting approval',DB.ents.filter(e=>e.status!=='Approved').length,''],['Orders',os.length,`${os.filter(o=>o.ch==='WhatsApp').length} via WhatsApp`],['Gross merchandise value',R(gmv),'paid orders, incl. VAT'],['Platform commission',R(gmv*comm()),`at ${(comm()*100).toFixed(1)}%`]];
+ const pc=PROV.map(p=>[p,DB.ents.filter(e=>e.prov===p).length]),sc=STAGES.map((s,i)=>[s,os.filter(o=>o.stage===i).length]);
+ const jobs=DB.ents.reduce((s,e)=>s+e.jobs,0);
+ V.innerHTML=`<div class="kpis">${k.map(x=>`<div class="kpi"><small>${x[0]}</small><b>${x[1]}</b><em>${x[2]}</em></div>`).join('')}</div>
+ <div class="g2">${vendor?'':`<div class="panel"><h4>Enterprises by province</h4>${bars(pc,Math.max(1,...pc.map(x=>x[1])))}</div>`}
+ <div class="panel"><h4>Orders by stage</h4>${bars(sc,Math.max(1,...sc.map(x=>x[1])))}</div></div>
+ ${vendor?'':`<div class="panel"><h4>Impact reporting</h4><div class="row"><span class="tag warn">Self-reported</span><span>${jobs} jobs created or sustained across ${DB.ents.length} enterprises</span></div><p class="muted" style="margin-top:8px">RFQ section 9 requires verified and self-reported outcomes to be reported separately. In production, verification evidence is attached per enterprise and only then moves a figure into the verified column.</p></div>`}
+ <div class="panel"><h4>Recent orders</h4><div class="tbl"><table><thead><tr><th>Order</th><th>Channel</th><th>Value</th><th>Stage</th></tr></thead><tbody>${os.slice(0,6).map(o=>`<tr><td>${o.id}</td><td>${o.ch}</td><td>${R(oTot(o))}</td><td><span class="tag ${o.stage?'ok':'warn'}">${STAGES[o.stage]}</span></td></tr>`).join('')||'<tr><td colspan="4" class="muted">No orders yet.</td></tr>'}</tbody></table></div></div>`}
+
+/* ---------- onboarding ---------- */
+const luhn=s=>{let sum=0,alt=false;for(let i=s.length-1;i>=0;i--){let d=+s[i];if(alt){d*=2;if(d>9)d-=9}sum+=d;alt=!alt}return sum%10===0};
+const saId=s=>!/^\d{13}$/.test(s)?'ID must be 13 digits':(+s.slice(2,4)<1||+s.slice(2,4)>12||+s.slice(4,6)<1||+s.slice(4,6)>31)?'Date of birth in ID is invalid':luhn(s)?null:'ID checksum failed';
+const sampleId=()=>{const b='880101500908';for(let c=0;c<10;c++)if(luhn(b+c))return b+c};
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function vOnboarding(){
+ V.innerHTML=`<div class="g2"><div class="panel"><h4>Register an enterprise</h4>
+ <form id="of" class="fg"><div class="full"><button type="button" class="btn btn--k btn--s" id="fill"><span class="btn__label">Fill sample details</span></button></div>
+ <div><label for="n">Business name</label><input id="n" required></div><div><label for="ow">Owner</label><input id="ow" required></div>
+ <div><label for="idn">SA ID number</label><input id="idn" inputmode="numeric" maxlength="13"></div><div><label for="rg">CIPC registration no.</label><input id="rg" placeholder="2024/123456/07"></div>
+ <div><label for="ind">Industry</label><select id="ind">${['Automotive','Retail','Agriculture','Manufacturing','Tourism','Recycling','Energy','Logistics','Construction','Professional services','Events','Mobile services'].map(i=>`<option>${i}</option>`).join('')}</select></div>
+ <div><label for="pv">Province</label><select id="pv">${PROV.map(p=>`<option>${p}</option>`).join('')}</select></div>
+ <div class="full"><label>Documents supplied</label><div class="row"><label class="chk"><input type="checkbox" class="doc" value="CIPC"> CIPC</label><label class="chk"><input type="checkbox" class="doc" value="SARS"> SARS tax status</label><label class="chk"><input type="checkbox" class="doc" value="B-BBEE"> B-BBEE affidavit</label></div></div>
+ <div class="full">${arrowBtn('Submit and verify','btn--y','id="go"','button')}</div></form><ul class="steps" id="steps"></ul><div id="res"></div></div>
+ <div><div class="panel"><h4>Bulk import</h4><p class="muted">One enterprise per line: name, industry, province. Supports CSV or Excel paste. API import follows the same validation.</p>
+ <textarea id="bulk" rows="5" placeholder="Mamelodi Mobile Mechanics,Automotive,Gauteng&#10;Tzaneen Fresh Produce,Agriculture,Limpopo"></textarea><div style="margin-top:12px">${arrowBtn('Import','btn--k btn--s','id="imp"','button')}</div></div>
+ <div class="panel"><h4>Enterprise register</h4><div class="tbl"><table><thead><tr><th>ID</th><th>Business</th><th>Maturity</th><th>Status</th><th></th></tr></thead><tbody id="ents"></tbody></table></div></div></div></div>`;
+ drawEnts();
+ $('#fill').onclick=()=>{$('#n').value='Mamelodi Quick Fit '+(DB.nextE);$('#ow').value='Sipho Dlamini';$('#idn').value=sampleId();$('#rg').value='2024/'+String(DB.nextE).padStart(6,'0')+'/07';$('#ind').value='Automotive';$('#pv').value='Gauteng';$$('.doc').forEach((d,i)=>d.checked=i<2)};
+ $('#of').onsubmit=e=>{e.preventDefault();runOnboard()};
+ $('#imp').onclick=()=>{let ok=0,skip=0;$('#bulk').value.split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(r=>r[0]).forEach(r=>{
+  if(r.length<3||!PROV.includes(r[2])||DB.ents.some(e=>norm(e.name)===norm(r[0]))){skip++;return}addEnt(r[0],r[1]||'Other',r[2],45,'');ok++});save();drawEnts();toast(`Imported ${ok}, skipped ${skip} (duplicates or invalid rows)`)};
+}
+function addEnt(name,ind,prov,score,reg){const e={id:`AHZ-${CODE[prov]}-${String(DB.nextE++).padStart(6,'0')}`,name,ind,prov,status:'Pending approval',score,jobs:0,reg,ts:Date.now()};DB.ents.unshift(e);return e}
+function drawEnts(){const t=$('#ents');if(!t)return;t.innerHTML=DB.ents.slice(0,10).map(e=>`<tr><td><small>${e.id}</small></td><td>${esc(e.name)}<br><small class="muted">${esc(e.ind)}, ${e.prov}</small></td><td>${e.score}</td><td><span class="tag ${e.status==='Approved'?'ok':'warn'}">${e.status}</span></td><td>${e.status!=='Approved'?`<button class="btn btn--k btn--s" data-ap="${e.id}"><span class="btn__label">Approve</span></button>`:''}</td></tr>`).join('');
+ $$('[data-ap]').forEach(b=>b.onclick=()=>{DB.ents.find(e=>e.id===b.dataset.ap).status='Approved';save();drawEnts();toast('Enterprise approved. Approval is logged in the audit trail.')})}
+async function runOnboard(){
+ const v=id=>$('#'+id).value.trim(),name=v('n'),idn=v('idn'),rg=v('rg'),docs=$$('.doc').filter(d=>d.checked).map(d=>d.value);
+ const dup=DB.ents.find(e=>norm(e.name)===norm(name)||(rg&&e.reg===rg));
+ const steps=[['Identity check (13 digits, birth date, checksum)',()=>idn?saId(idn):'No ID number supplied'],['Business registration number format',()=>/^\d{4}\/\d{6}\/\d{2}$/.test(rg)?null:'Expected format 2024/123456/07'],
+  ['Duplicate detection',()=>dup?`Possible duplicate of "${dup.name}" (${dup.id})`:null],['Compliance documents',()=>docs.length?null:'No documents attached'],['Industry and province classification',()=>null],['Unique enterprise ID issued',()=>null]];
+ const ul=$('#steps');$('#res').innerHTML='';ul.innerHTML=steps.map((s,i)=>`<li id="s${i}"><span class="d"><svg viewBox="0 0 24 24">${P.check}</svg></span><span>${s[0]}</span></li>`).join('');
+ $('#go').disabled=true;let warn=[];
+ for(let i=0;i<steps.length;i++){await new Promise(r=>setTimeout(r,REDUCE?0:550));const err=steps[i][1](),li=$('#s'+i);
+  if(err&&(i===2)){li.querySelector('span+span').innerHTML+=` <span class="tag bad">Blocked: ${esc(err)}</span>`;$('#go').disabled=false;toast('Registration stopped: duplicate detected');return}
+  if(err){warn.push(err);li.querySelector('span+span').innerHTML+=` <span class="tag warn">${esc(err)}</span>`}else li.classList.add('done')}
+ const score=Math.min(100,30+docs.length*15+(/^\d{4}\/\d{6}\/\d{2}$/.test(rg)?15:0)+(idn&&!saId(idn)?10:0));
+ const e=addEnt(name,v('ind'),v('pv'),score,rg);save();drawEnts();$('#go').disabled=false;
+ $('#res').innerHTML=`<div class="panel" style="margin-top:16px;background:var(--ink-2)"><span class="tag ok">Registered</span><h3 style="margin:10px 0 4px">${e.id}</h3><p class="muted">${esc(e.name)}. Maturity score ${score}/100.${warn.length?' Flags: '+esc(warn.join('; '))+'.':''} Status: awaiting approval by a regional administrator.</p></div>`}
+
+/* ---------- marketplace + cart ---------- */
+const saveCart=()=>{sessionStorage.setItem('ahz_cart',JSON.stringify(cart));shell();drawCart()};
+function vMarket(){
+ const cats=['All',...new Set(PRODUCTS.map(p=>p.cat))],vendor=DB.role==='vendor',list=PRODUCTS.filter(p=>(cat==='All'||p.cat===cat)&&(!vendor||p.v===DB.vendor));
+ V.innerHTML=`${vendor?`<p class="muted" style="margin-bottom:14px">Showing your catalogue. Bulk upload, pricing tiers and stock sync follow the vendor management module.</p>`:''}
+ <div class="row" style="margin-bottom:18px">${cats.map(c=>`<button class="btn btn--s ${c===cat?'btn--y':'btn--k'}" data-cat="${c}"><span class="btn__label">${c}</span></button>`).join('')}</div>
+ <div class="prods">${list.map(p=>`<div class="prod rise"><div class="ph">${ic(p.cat==='Services'?'users':'box')}</div><b>${p.n}</b><small>${esc(vend(p.v).name)}<br>${vend(p.v).prov}, ${vend(p.v).type}</small><span class="pr">${R(p.p)}</span>${vendor?'<span class="tag">Your listing</span>':`<button class="btn btn--y btn--s" data-add="${p.id}"><span class="btn__label">Add to cart</span></button>`}</div>`).join('')}</div>`;
+ V.onclick=e=>{const c=e.target.closest('[data-cat]'),a=e.target.closest('[data-add]');if(c){cat=c.dataset.cat;vMarket();initFx(V)}if(a){const x=cart.find(i=>i.pid===a.dataset.add);x?x.qty++:cart.push({pid:a.dataset.add,qty:1});saveCart();toast('Added to cart')}}}
+function drawCart(){const el=$('#cart');if(!el)return;const tot=cart.reduce((s,c)=>s+c.qty*prod(c.pid).p,0),by={};cart.forEach(c=>{const v=prod(c.pid).v;by[v]=(by[v]||0)+c.qty*prod(c.pid).p});
+ el.innerHTML=`<div class="row" style="justify-content:space-between"><h4 class="disp" style="font-size:20px">YOUR CART</h4><button class="btn btn--k btn--s" id="cx" aria-label="Close cart">${ic('x')}</button></div>
+ ${cart.length?cart.map(c=>`<div style="padding:12px 0;border-bottom:1px solid var(--ink-5)"><b>${prod(c.pid).n}</b><div class="muted">${R(prod(c.pid).p)} each</div><div class="row" style="margin-top:6px"><button class="btn btn--k btn--s" data-q="${c.pid}:-1">-</button><b>${c.qty}</b><button class="btn btn--k btn--s" data-q="${c.pid}:1">+</button></div></div>`).join(''):'<p class="muted" style="margin-top:20px">Your cart is empty.</p>'}
+ ${cart.length?`<div class="panel" style="margin-top:16px;background:var(--ink-3)"><h4>Order split by vendor</h4>${Object.entries(by).map(([v,s])=>`<div class="row" style="justify-content:space-between"><span class="muted">${esc(vend(v).name)}</span><b>${R(s)}</b></div>`).join('')}<hr style="border:0;border-top:1px solid var(--ink-5);margin:10px 0"><div class="row" style="justify-content:space-between"><span>Total incl. VAT</span><b>${R(tot)}</b></div><p class="muted">VAT included: ${R(tot*VAT/(1+VAT))}. One payment, settled to each vendor separately.</p></div>${arrowBtn('Checkout','btn--y','id="co"','button')}`:''}`;
+ $('#cx').onclick=()=>el.classList.remove('open');
+ el.onclick=e=>{const q=e.target.closest('[data-q]');if(q){const[id,d]=q.dataset.q.split(':'),x=cart.find(i=>i.pid===id);x.qty+=+d;if(x.qty<1)cart=cart.filter(i=>i!==x);saveCart()}}
+ const co=$('#co');if(co)co.onclick=()=>{const o=createOrder('Web',cart,'You (demo)');cart=[];saveCart();location.href='checkout.html?order='+o.id};initFx(el)}
+$('#cartbtn').onclick=()=>$('#cart').classList.toggle('open');
+
+/* ---------- orders ---------- */
+function vOrdersView(){
+ const os=vOrders(),adm=DB.role!=='customer';
+ V.innerHTML=os.length?os.map(o=>{const by={};olines(o).forEach(l=>(by[l.vid]??=[]).push(l));
+  return`<div class="panel"><div class="row" style="justify-content:space-between"><div><b class="disp" style="font-size:20px">${o.id}</b> <span class="tag">${o.ch}</span> <span class="tag ${o.stage?'ok':'warn'}">${STAGES[o.stage]}</span></div><b>${R(oTot(o))}</b></div>
+  <div class="stepper" title="${STAGES[o.stage]}">${STAGES.map((s,i)=>`<i class="${i<=o.stage?'on':''}"></i>`).join('')}</div>
+  <p class="muted">${STAGES.map((s,i)=>i===o.stage?`<b style="color:#fff">${s}</b>`:s).join(' &rarr; ')}</p>
+  <div style="margin:10px 0">${Object.entries(by).map(([v,ls])=>`<div class="muted"><b style="color:#fff">${esc(vend(v).name)}</b>: ${ls.map(l=>`${l.qty} x ${esc(l.name)}`).join(', ')}</div>`).join('')}</div>
+  <div class="row">${o.stage===0?`<a class="btn btn--y btn--s" href="checkout.html?order=${o.id}"><span class="btn__label">Pay now</span></a><span class="muted">Awaiting payment on hosted checkout</span>`
+   :adm&&o.stage<5?`<button class="btn btn--y btn--s" data-adv="${o.id}"><span class="btn__label">${o.stage===4?'Capture proof of delivery':'Mark: '+STAGES[o.stage+1]}</span></button>`:''}
+   ${o.pay?`<span class="muted">Payment ref ${esc(o.pay.ref)}</span>`:''}${o.pod?`<span class="tag ok">Proof of delivery ${o.pod}</span>`:''}</div></div>`}).join(''):'<div class="panel"><p class="muted">No orders yet. Add items in the Marketplace or order through the WhatsApp assistant.</p></div>';
+ V.onclick=e=>{const b=e.target.closest('[data-adv]');if(!b)return;const o=DB.orders.find(x=>x.id===b.dataset.adv);o.stage++;if(o.stage===5)o.pod='POD-'+Math.random().toString(36).slice(2,7).toUpperCase();save();vOrdersView();initFx(V);toast(`${o.id}: ${STAGES[o.stage]}`)}}
+
+/* ---------- finance ---------- */
+function vFinance(){
+ const adm=DB.role==='admin',paid=vOrders().filter(o=>o.stage>=1),vs=adm?VENDORS:VENDORS.filter(v=>v.id===DB.vendor);
+ const gross=o=>oTot(o);
+ const set=vs.map(v=>{const g=paid.reduce((s,o)=>s+o.lines.filter(l=>l.vid===v.id).reduce((a,l)=>a+l.qty*l.price,0),0);return[v,g,g*comm(),g*(1-comm())]});
+ V.innerHTML=`${adm?`<div class="panel"><h4>Commercial rules</h4><div class="row"><div style="width:220px"><label for="cm">Platform commission (%)</label><input id="cm" type="number" min="0" max="30" step="0.5" value="${(comm()*100).toFixed(1)}"></div><span class="muted" style="max-width:420px">Administrators change commercial rules without redevelopment (RFQ section 9). Settlements below recalculate instantly.</span></div></div>`:''}
+ <div class="panel"><h4>Vendor settlements (indicative)</h4><div class="tbl"><table><thead><tr><th>Vendor</th><th>Gross sales</th><th>Commission</th><th>Net payout</th></tr></thead><tbody>${set.map(s=>`<tr><td>${esc(s[0].name)}</td><td>${R(s[1])}</td><td>${R(s[2])}</td><td><b>${R(s[3])}</b></td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${R(set.reduce((a,s)=>a+s[1],0))}</b></td><td><b>${R(set.reduce((a,s)=>a+s[2],0))}</b></td><td><b>${R(set.reduce((a,s)=>a+s[3],0))}</b></td></tr></tbody></table></div>
+ <p class="muted" style="margin-top:10px">Multi-vendor payouts must run through an authorised provider (RFQ 3.17). Amounts include VAT; vendor VAT treatment depends on registration status.</p></div>
+ <div class="panel"><h4>Transactions and reconciliation</h4><div class="tbl"><table><thead><tr><th>Order</th><th>Reference</th><th>Channel</th><th>Amount</th><th>VAT incl.</th><th>Status</th></tr></thead><tbody>${paid.map(o=>`<tr><td>${o.id}</td><td>${esc(o.pay.ref)}</td><td>${o.ch}</td><td>${R(gross(o))}</td><td>${R(gross(o)*VAT/(1+VAT))}</td><td><span class="tag ok">Reconciled</span></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No payments yet.</td></tr>'}</tbody></table></div></div>`;
+ const cm=$('#cm');if(cm)cm.onchange=()=>{DB.comm=Math.min(30,Math.max(0,+cm.value||0))/100;save();vFinance()}}
+
+/* ---------- WhatsApp assistant ---------- */
+const WA={hist:[],chips:[],step:'menu',lang:'en',cart:[],pid:null,order:null,notified:true,agent:false,log:[]};
+const TX={en:{hi:'Hello, welcome to AutoHubZA. How can I help you today?',browse:'Browse catalogue',track:'Track my order',human:'Talk to a person',lang:'Language / Ulimi',back:'Main menu',cat:'Which category?',
+ qty:n=>`How many of "${n}"? Reply with a number from 1 to 20.`,bad:'Please reply with a number from 1 to 20.',added:(q,n)=>`Added ${q} x ${n} to your cart.`,more:'Add more',checkout:'Checkout',clear:'Clear cart',empty:'Your cart is empty.',cleared:'Cart cleared.',
+ link:(id,t)=>`Order ${id} is ready: ${R(t)} including VAT. Tap the secure link to pay on our hosted checkout page. Your card details are never shared in this chat.`,noorder:'You have no orders yet. Browse the catalogue to place one.',
+ status:o=>`Order ${o.id} (${R(orderTotal(o))}): ${STAGES[o.stage]}.`,agentConn:'Connecting you to a team member...',agentHi:'Hi, this is Thandi from AutoHubZA support (demo agent). Type your question and I will log it.',
+ ticket:id=>`Thanks. Your query is logged as ${id} and synced to the CRM. We will reply within 1 business day.`,sorry:'Sorry, I did not understand that. Please choose an option.',paid:(id,t)=>`Payment of ${R(t)} received for ${id}. The vendor has been notified. You will get updates here.`},
+ zu:{hi:'Sawubona! Siyakwamukela ku-AutoHubZA. Ngingakusiza kanjani namuhla?',browse:'Bheka ikhathalogi',track:'Landela i-oda lami',human:'Khuluma nomuntu',lang:'Language / Ulimi',back:'Imenyu enkulu',cat:'Yiluphi uhlobo?',
+ qty:n=>`Ungakanani "${n}"? Bhala inombolo kusuka ku-1 kuya ku-20.`,bad:'Sicela ubhale inombolo kusuka ku-1 kuya ku-20.',added:(q,n)=>`Kufakiwe ${q} x ${n} kunqola yakho.`,more:'Engeza futhi',checkout:'Khokha',clear:'Khipha konke',empty:'Inqola yakho ayinalutho.',cleared:'Inqola ikhishwe.',
+ link:(id,t)=>`I-oda ${id} selilungile: ${R(t)} kuhlanganisa i-VAT. Cindezela isixhumanisi ukukhokha ngokuphepha. Imininingwane yekhadi lakho ayabelwana kule ngxoxo.`,noorder:'Awukabi nawo ama-oda. Bheka ikhathalogi ukuze u-ode.',
+ status:o=>`I-oda ${o.id} (${R(orderTotal(o))}): ${STAGES[o.stage]}.`,agentConn:'Sikuxhumanisa nelungu leqembu...',agentHi:'Sawubona, nginguThandi osekelweni lwe-AutoHubZA (umenzeli wedemo). Bhala umbuzo wakho.',
+ ticket:id=>`Siyabonga. Umbuzo wakho ulotshwe ngokuthi ${id}. Sizokuphendula phakathi nosuku olulodwa lomsebenzi.`,sorry:'Uxolo, angikuqondanga. Sicela ukhethe okukodwa.',paid:(id,t)=>`Inkokhelo ye-${R(t)} yamukelwe ku-${id}. Umthengisi wazisiwe.`}};
+const tr=k=>TX[WA.lang][k];
+const wlog=s=>{WA.log.unshift(new Date().toLocaleTimeString('en-ZA')+'  '+s);WA.log=WA.log.slice(0,40);if(tab==='whatsapp')drawLog()};
+const say=(who,html)=>{WA.hist.push({who,html});if(tab==='whatsapp')drawChat()};
+function bot(html,chips,delay=450){WA.chips=[];drawChips();setTimeout(()=>{say('b',html);WA.chips=chips||[];drawChips()},REDUCE?0:delay)}
+const mainChips=()=>[[tr('browse'),browse],[tr('track'),track],[tr('human'),human],[tr('lang'),toggleLang]];
+const menu=m=>{WA.step='menu';WA.agent=false;bot(m||tr('hi'),mainChips())};
+function browse(){WA.step='menu';bot(tr('cat'),[...[...new Set(PRODUCTS.map(p=>p.cat))].map(c=>[c,()=>listCat(c)]),[tr('back'),()=>menu()]])}
+function listCat(c){const ps=PRODUCTS.filter(p=>p.cat===c);bot(`${c}:\n`+ps.map(p=>`${p.n}  ${R(p.p)}\n   ${vend(p.v).name}`).join('\n'),[...ps.map(p=>[p.n,()=>pick(p)]),[tr('back'),browse]])}
+function pick(p){WA.pid=p.id;WA.step='qty';bot(tr('qty')(p.n),['1','2','5'].map(n=>[n,()=>qty(+n)]))}
+function qty(n){if(!Number.isInteger(n)||n<1||n>20)return bot(tr('bad'),['1','2','5'].map(x=>[x,()=>qty(+x)]));
+ const x=WA.cart.find(c=>c.pid===WA.pid);x?x.qty+=n:WA.cart.push({pid:WA.pid,qty:n});WA.step='menu';wlog(`cart.add ${WA.pid} x${n}`);
+ const sum=WA.cart.reduce((s,c)=>s+c.qty*prod(c.pid).p,0);bot(tr('added')(n,prod(WA.pid).n)+`\n${WA.cart.map(c=>`${c.qty} x ${prod(c.pid).n}`).join('\n')}\n= ${R(sum)}`,[[tr('more'),browse],[tr('checkout'),checkout],[tr('clear'),()=>{WA.cart=[];menu(tr('cleared'))}]])}
+function checkout(){if(!WA.cart.length)return menu(tr('empty'));const o=createOrder('WhatsApp',WA.cart,'You (demo)');WA.order=o.id;WA.notified=false;WA.cart=[];
+ wlog(`POST /api/orders -> ${o.id} (stage: Placed)`);wlog(`POST /api/payments/links -> hosted checkout for ${R(orderTotal(o))}`);
+ bot(tr('link')(o.id,orderTotal(o))+`<a class="lnk" target="_blank" rel="noopener" href="checkout.html?order=${o.id}"><b>Secure hosted checkout</b>checkout.html?order=${o.id}</a>`,[[tr('track'),track],[tr('back'),()=>menu()]])}
+function track(){const o=DB.orders.find(x=>!x.seed&&x.cust==='You (demo)');wlog('GET /api/orders/latest');if(!o)return menu(tr('noorder'));bot(tr('status')(o)+(o.stage===0?`<a class="lnk" target="_blank" rel="noopener" href="checkout.html?order=${o.id}"><b>Pay now</b>checkout.html?order=${o.id}</a>`:''),mainChips())}
+function human(){WA.agent=true;wlog('POST /api/crm/escalations -> human agent requested');bot(tr('agentConn'));bot(tr('agentHi'),[[tr('back'),()=>menu()]],1800)}
+function toggleLang(){WA.lang=WA.lang==='en'?'zu':'en';menu()}
+function onUser(txt){say('u',esc(txt));wlog(`webhook message.received "${txt.slice(0,30)}"`);const l=txt.toLowerCase();
+ if(WA.agent){const id='TCK-'+(1001+DB.tk.length);DB.tk.unshift({id,text:txt,ts:Date.now(),ch:'WhatsApp'});save();wlog(`CRM sync -> ticket ${id}`);if(tab==='whatsapp')drawTickets();return bot(tr('ticket')(id),[[tr('back'),()=>menu()]])}
+ if(WA.step==='qty')return qty(parseInt(l,10));
+ if(/browse|catalog|ikhathalogi|product/.test(l))return browse();if(/track|status|landela/.test(l))return track();if(/human|agent|person|nomuntu/.test(l))return human();if(/zulu|language|ulimi/.test(l))return toggleLang();
+ const p=PRODUCTS.find(p=>l.includes(p.n.toLowerCase()));if(p)return pick(p);if(/checkout|pay|khokha/.test(l))return checkout();menu(tr('sorry'))}
+function checkPaid(){if(WA.order&&!WA.notified){const o=DB.orders.find(x=>x.id===WA.order);if(o&&o.stage>=1){WA.notified=true;wlog(`webhook payment.success -> ${o.id} stage = Payment verified`);bot(tr('paid')(o.id,orderTotal(o)),mainChips())}}}
+function drawChat(){const m=$('#wmsgs');if(!m)return;m.innerHTML=WA.hist.map(h=>`<div class="m ${h.who}">${h.html}</div>`).join('');m.scrollTop=m.scrollHeight}
+function drawChips(){const q=$('#wq');if(!q)return;q.innerHTML='';WA.chips.forEach(([l,fn])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{say('u',esc(l));wlog(`webhook message.received (button) "${l.slice(0,24)}"`);WA.chips=[];drawChips();fn()};q.appendChild(b)})}
+function drawLog(){const l=$('#wlog');if(l)l.textContent=WA.log.join('\n')||'Waiting for activity...'}
+function drawTickets(){const t=$('#wtk');if(t)t.innerHTML=DB.tk.slice(0,4).map(x=>`<tr><td>${x.id}</td><td>${esc(x.text.slice(0,50))}</td></tr>`).join('')||'<tr><td class="muted">No tickets yet.</td></tr>'}
+function vWhatsApp(){
+ V.innerHTML=`<div class="wa"><div><div class="phone"><div class="screen"><header><div class="av">AH</div><div><b>AutoHubZA</b><small>Official Business Account (simulated)</small></div></header>
+ <div class="msgs" id="wmsgs"></div><div class="qr" id="wq"></div><form class="inp" id="wf"><input id="wi" placeholder="Type a message" autocomplete="off" aria-label="Message"><button aria-label="Send">${ic('send')}</button></form></div></div></div>
+ <div><div class="panel"><h4>Try this</h4><ol style="padding-left:18px;color:var(--grey-2)"><li>Tap Browse catalogue, pick a category and a product.</li><li>Choose a quantity, then Checkout.</li><li>Open the secure link, pay on the hosted page, come back here.</li><li>The bot confirms automatically and the order appears in Orders and Finance.</li></ol><p class="muted" style="margin-top:10px">Also try Talk to a person (logs a CRM ticket) and the language switch (isiZulu strings are placeholders for review by a native speaker).</p></div>
+ <div class="panel"><h4>Behind the scenes</h4><p class="muted" style="margin-bottom:8px">The calls the production integration would make through the official WhatsApp Business Platform and payment gateway.</p><pre class="log" id="wlog"></pre></div>
+ <div class="panel"><h4>CRM tickets from WhatsApp</h4><div class="tbl"><table><tbody id="wtk"></tbody></table></div></div></div></div>`;
+ $('#wf').onsubmit=e=>{e.preventDefault();const i=$('#wi'),v=i.value.trim();if(v){i.value='';onUser(v)}};
+ drawChat();drawChips();drawLog();drawTickets();if(!WA.hist.length){WA.notified=true;wlog('webhook conversation.started');menu()}}
+
+if(!allowed(tab))tab='overview';go(tab);
