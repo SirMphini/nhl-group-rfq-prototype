@@ -1,0 +1,39 @@
+/* Luxury refinement layer shared by landing, console and checkout */
+.notice{background:var(--ink-0);color:var(--grey-2);border-bottom:1px solid var(--ink-5);font:500 11px/32px Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.notice:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle}
+.logo{background:none;padding:0;border-radius:0}.logo img{height:38px;width:auto}
+.side .logo img{height:34px}
+.sec{padding:130px 0}
+.eyebrow:before{display:none}
+.btn{border-radius:8px}
+.pblur{inset:32px 0 auto 0}
+/* console */
+.side{background:var(--ink-1);padding:24px 16px}
+.side .logo{margin-bottom:26px}
+.nv{border-radius:0;padding:12px 14px;border-left:2px solid transparent;font-size:13px;letter-spacing:.04em;position:relative;transition:color .4s,background .4s,padding-left .5s var(--ease-out),border-color .4s}
+.nv:hover{background:none;color:#fff;padding-left:20px}
+.nv.on{background:linear-gradient(90deg,#FED00418,transparent);color:#fff;border-left-color:var(--accent)}
+.nv.on svg{color:var(--accent)}
+.main{padding:34px 48px 80px}
+.bar{padding-bottom:22px;border-bottom:1px solid var(--ink-5);margin-bottom:34px}
+.bar h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em}
+.kpis{gap:0;border-top:1px solid var(--ink-5);margin-bottom:34px}
+.kpi{background:none;border:0;border-left:1px solid var(--ink-5);border-radius:0;padding:22px 24px 8px}.kpi:first-child{border-left:0;padding-left:0}
+.kpi b{font-size:clamp(30px,3.3vw,50px);letter-spacing:-.05em;font-weight:600}
+.panel{background:none;border:0;border-top:1px solid var(--ink-5);border-radius:0;padding:26px 0 8px;margin-bottom:30px}
+.panel h4{font:500 11px Geist;letter-spacing:.16em;color:var(--grey-2);margin-bottom:18px}
+.tbl{background:none;border:0;border-radius:0}
+th{padding:10px 14px 12px 0}td{padding:15px 14px 15px 0}
+tbody tr{transition:background .35s}tbody tr:hover{background:#ffffff08}
+.bars span.b,.bars span.b i{height:4px;border-radius:0}
+.prod{background:transparent;border-radius:14px}
+.stepper i{height:3px;border-radius:0}
+.tag{border-radius:3px;letter-spacing:.08em}
+input,select,textarea{border-radius:6px;background:transparent}
+.role{border-radius:6px;padding:3px}.role button{border-radius:4px}
+#view>*{animation:vin .8s var(--ease-out) both}
+#view>*:nth-child(2){animation-delay:.07s}#view>*:nth-child(3){animation-delay:.14s}#view>*:nth-child(4){animation-delay:.21s}#view>*:nth-child(n+5){animation-delay:.28s}
+@keyframes vin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#view>*{animation:none}}
+.co{border-radius:18px;margin:80px auto}
+.co .logo-top{padding:22px 24px 0}.co .logo-top img{height:30px}

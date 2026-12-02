@@ -23,7 +23,8 @@ function shell(){
  $('#cartbtn').style.display=DB.role==='vendor'?'none':'';
 }
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const r=e.target.closest('[data-role]');if(r){DB.role=r.dataset.role;save(true);go(tab)}});
-function render(){shell();({overview:vOverview,onboarding:vOnboarding,market:vMarket,whatsapp:vWhatsApp,orders:vOrdersView,finance:vFinance})[tab]();initFx(V);drawCart()}
+function render(){shell();({overview:vOverview,onboarding:vOnboarding,market:vMarket,whatsapp:vWhatsApp,orders:vOrdersView,finance:vFinance})[tab]();initFx(V);drawCart();countKpis()}
+function countKpis(){if(REDUCE)return;$$('.kpi b').forEach(el=>{const t=el.textContent.trim(),m=t.match(/^(R?)([\d\s .,]+)$/);if(!m)return;const end=parseFloat(m[2].replace(/[\s ]/g,'').replace(',','.'));if(!isFinite(end))return;const st=performance.now(),f=x=>{const p=Math.min((x-st)/1200,1),v=end*(1-Math.pow(1-p,3));if(p<1){el.textContent=m[1]?R(Math.round(v)):Math.round(v);requestAnimationFrame(f)}else el.textContent=t};requestAnimationFrame(f)})}
 function onSync(){const keep=document.activeElement;load();shell();drawCart();
  if(tab==='onboarding')drawEnts();else if(tab==='whatsapp'){}else render();checkPaid()}
 bc&&(bc.onmessage=onSync);addEventListener('storage',e=>{if(e.key==='ahz_v2')onSync()});addEventListener('hashchange',()=>go(location.hash.slice(1)||'overview'));

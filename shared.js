@@ -23,9 +23,10 @@ function scramble(el,dur=450){if(REDUCE)return;const fin=el.dataset.text??=el.te
 function initFx(root=document){
  $$('[data-scramble]:not([data-fx])',root).forEach(el=>{el.dataset.fx=1;el.style.display='inline-block';el.style.minWidth=el.offsetWidth+'px';
   el.closest('a,button')?.addEventListener('mouseenter',()=>scramble(el))});
- $$('[data-reveal]:not([data-fx])',root).forEach(h=>{h.dataset.fx=1;h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="reveal-word" style="--i:${i}">${w}</span>`).join(' ');
-  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){h.classList.add('is-in');o.disconnect()}},{threshold:.3}).observe(h)});
- $$('.rise:not([data-fx])',root).forEach(el=>{el.dataset.fx=1;new IntersectionObserver(([e],o)=>{if(e.isIntersecting){el.classList.add('in');o.disconnect()}},{threshold:.1}).observe(el)});
+ const rdy=()=>window.READY||Promise.resolve();
+ $$('[data-reveal]:not([data-fx])',root).forEach(h=>{h.dataset.fx=1;const off=+h.dataset.off||0;h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="reveal-word" style="--i:${i+off}">${w}</span>`).join(' ');
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();rdy().then(()=>h.classList.add('is-in'))}},{threshold:.3}).observe(h)});
+ $$('.rise:not([data-fx])',root).forEach(el=>{el.dataset.fx=1;new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();rdy().then(()=>el.classList.add('in'))}},{threshold:.1}).observe(el)});
 }
 function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 /* ---------- data store (localStorage; stands in for the API + database) ---------- */

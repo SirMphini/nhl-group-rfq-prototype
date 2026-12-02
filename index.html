@@ -1,117 +1,145 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-smooth="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NHL Group | Working prototype for RFQ AHZ/ICT/2026/001</title>
 <meta name="description" content="Interactive prototype by NHL Group for the AutoHubZA Township Enterprise Digital Ecosystem RFQ.">
+<link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"></head><body>
-<div class="notice">Prototype prepared by NHL Group (Pty) Ltd in response to RFQ AHZ/ICT/2026/001. Sample data only. No real payments are processed.</div>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lux.css"><link rel="stylesheet" href="site.css">
+<script>window.READY=new Promise(r=>window.__ready=r)</script></head><body>
+<div class="pre" id="pre"><img src="assets/logo.png" alt=""><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="notice">Prototype by NHL Group (Pty) Ltd for RFQ AHZ/ICT/2026/001 &nbsp;/&nbsp; Sample data &nbsp;/&nbsp; No real payments</div>
 <div class="pblur" aria-hidden="true"><i style="--b:.28125px;--m:0%"></i><i style="--b:.5625px;--m:12.5%"></i><i style="--b:1.125px;--m:25%"></i><i style="--b:2.25px;--m:37.5%"></i><i style="--b:4.5px;--m:50%"></i><i style="--b:9px;--m:62.5%"></i><i style="--b:18px;--m:75%"></i><i style="--b:36px;--m:87.5%"></i></div>
-<nav class="top"><div class="wrap"><a class="logo" href="#top"><img src="assets/logo.png" alt="AutoHubZA, Township Enterprise Digital Ecosystem"></a>
-<div class="links"><a class="l" href="#try">Try it</a><a class="l" href="#coverage">RFQ coverage</a><a class="l" href="#arch">Architecture</a><span id="navcta"></span></div></div></nav>
+<nav class="top"><div class="wrap"><a class="logo" href="#top" aria-label="AutoHubZA"><img src="assets/logo.png" alt="AutoHubZA, Township Enterprise Digital Ecosystem"></a>
+<div class="links"><a class="l" href="#modules">Modules</a><a class="l" href="#coverage">Coverage</a><a class="l" href="#arch">Architecture</a><span id="navcta"></span></div></div></nav>
 
-<header class="hero" id="top"><div class="scrim"></div><div class="wrap">
-<div class="chip rise"><i></i>Working prototype by NHL Group</div>
-<h1 data-reveal>Power your township enterprise ecosystem</h1>
-<p class="lead rise">Not slides. A working slice of the platform you asked for: enterprise onboarding, a multi-vendor marketplace, a WhatsApp ordering assistant, hosted-checkout payments, order tracking and live reporting.</p>
-<div class="cta rise"><span id="herocta"></span><a class="btn btn--k" href="#coverage"><span class="btn__label" data-scramble>RFQ coverage</span></a></div>
+<header class="hero" id="top">
+<div class="glines"><div class="in"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="scrim"></div>
+<div class="stage" data-parallax="-.05" aria-hidden="true">
+ <div class="hphone"><div class="hscreen"><header><div class="av">AH</div><div>AutoHubZA<small>Official Business Account (simulated)</small></div></header><div class="hmsgs" id="hm"></div></div></div>
+ <div class="fl k"><small>Gross merchandise value</small><b id="gmv">R6 529</b></div>
+ <div class="fl n" id="nf"><em>Payment verified</em><b>R900</b><small style="margin-top:6px">ORD-1042 / Vendor notified</small></div>
+</div>
+<div class="wrap">
+ <h1><span class="L" data-reveal data-off="0" style="display:block">Connecting</span><span class="L" data-reveal data-off="2" style="display:block">enterprises.</span><span class="L out" data-reveal data-off="4" style="display:block">Enabling growth.</span></h1>
+ <p class="lead rise">A working slice of the township enterprise platform described in your RFQ. Onboarding, marketplace, WhatsApp commerce, hosted checkout, orders and reporting, running end to end.</p>
+ <div class="cta rise"><span id="herocta" data-magnet-wrap></span></div>
+ <div class="meta rise"><div>RFQ reference<b>AHZ/ICT/2026/001</b></div><div>Response by<b>NHL Group (Pty) Ltd</b></div><div class="sc"><span>Scroll</span><i></i></div></div>
 </div></header>
 
-<section class="sec" style="padding-bottom:40px"><div class="wrap">
-<div class="eyebrow">Built to your numbers</div>
-<h2 data-reveal>We designed this prototype around the scale and service levels in the RFQ.</h2>
+<section class="brief"><div class="wrap">
+<div class="lbl"><b>01</b>The brief</div>
+<p class="fill" data-fill>One national platform that connects entrepreneurs, manufacturers, distributors, corporates, government, mentors, funders and logistics partners. Built to onboard 5,000 township and rural enterprises, and to scale past 100,000.</p>
 <div class="stats">
-<div class="stat rise"><b data-count="5000" data-suf="+">5,000+</b><span>Initial enterprises (RFQ section 6)</span></div>
-<div class="stat rise"><b data-count="100000" data-suf="+">100,000+</b><span>Long-term scalability target</span></div>
-<div class="stat rise"><b data-count="99.9" data-suf="%" data-dec="1">99.9%</b><span>Proposed monthly availability</span></div>
-<div class="stat rise"><b data-count="9">9</b><span>Provinces, national scope</span></div></div>
+<div class="stat rise"><b data-count="5000" data-suf="+">5,000+</b><span>Initial enterprises</span></div>
+<div class="stat rise"><b data-count="100000" data-suf="+">100,000+</b><span>Scalability target</span></div>
+<div class="stat rise"><b data-count="99.9" data-suf="%" data-dec="1">99.9%</b><span>Monthly availability</span></div>
+<div class="stat rise"><b data-count="9">9</b><span>Provinces</span></div></div>
 </div></section>
 
 <div class="ticker" aria-hidden="true"><ul id="tk"></ul></div>
 
-<section class="sec" id="try"><div class="wrap">
-<div class="eyebrow">Try it yourself</div>
-<h2 data-reveal>Six working modules, one connected data flow</h2>
-<p class="lead rise" style="margin-top:14px">Everything below shares one data store. Place an order on WhatsApp, pay on the hosted checkout, then watch it appear in orders, finance and the dashboard.</p>
-<div class="cards" id="cards"></div>
-</div></section>
+<section id="modules" style="padding-top:110px"><div class="wrap"><div class="lbl"><b>02</b>Working modules</div>
+<h2 class="big" data-reveal style="max-width:900px">Scroll through the platform. Then open it.</h2></div>
+<div class="show" id="show"><div class="wrap show-in">
+<ol id="sl"></ol>
+<div class="vwrap" id="sv"></div></div></div></section>
 
 <section class="sec light" id="coverage"><div class="wrap">
-<div class="eyebrow" style="color:#080808">RFQ section 3 and 16</div>
-<h2 data-reveal>Module coverage and honest status</h2>
-<p class="lead rise" style="margin:14px 0 30px">Every functional module in the RFQ, the phase it falls in under section 11, and what you can see working today. This mirrors the response matrix format in section 16.</p>
-<div class="tbl rise"><table><thead><tr><th>Ref</th><th>Module</th><th>RFQ phase</th><th>In this prototype</th></tr></thead><tbody id="cov"></tbody></table></div>
-<p class="muted" style="margin-top:14px;color:#5C5C5C">"Working" means interactive in this prototype using sample data and a simulated gateway. Everything else is covered in the technical proposal and priced separately.</p>
+<div class="lbl"><b>03</b>RFQ coverage</div>
+<h2 class="big" data-reveal style="max-width:900px;color:var(--ink-1)">Every module in section 3, with its phase and status.</h2>
+<p class="lead rise" style="margin-top:20px">Mirrors the response matrix in section 16. Working means interactive here, on sample data and a simulated gateway. Everything else is in the technical proposal.</p>
+<div class="rows" id="cov"></div>
+<div class="legend"><span class="st ok"><i></i>Working in this prototype</span><span class="st"><i></i>In proposal</span></div>
 </div></section>
 
 <section class="sec" id="arch"><div class="wrap">
-<div class="eyebrow">RFQ section 5</div>
-<h2 data-reveal>API-first, multi-tenant architecture</h2>
-<p class="lead rise" style="margin-top:14px">This prototype runs entirely in your browser so you can open it with no setup. In production the same flows run on the architecture below.</p>
-<div class="arch rise"><svg viewBox="0 0 1100 420" role="img" aria-label="Architecture diagram: channels, API gateway, domain services, data and integrations">
-<style>.bx{fill:#1F1F1F;stroke:#2B2B2B}.yb{fill:#FED004}.t{font:600 14px 'Bai Jamjuree',sans-serif;fill:#EDEDED}.s{font:400 12px Inter,sans-serif;fill:#A1A1A1}.k{font:600 14px 'Bai Jamjuree',sans-serif;fill:#080808}.ln{stroke:#FED004;stroke-width:1.5;fill:none}</style>
-<text class="s" x="20" y="24">CHANNELS</text>
-<rect class="bx" x="20" y="36" width="190" height="52" rx="10"/><text class="t" x="36" y="68">Web and PWA</text>
-<rect class="bx" x="20" y="100" width="190" height="52" rx="10"/><text class="t" x="36" y="132">WhatsApp Business</text>
-<rect class="bx" x="20" y="164" width="190" height="52" rx="10"/><text class="t" x="36" y="196">Android and iOS</text>
-<rect class="bx" x="20" y="228" width="190" height="52" rx="10"/><text class="t" x="36" y="260">Vendor and driver apps</text>
-<path class="ln" d="M210 62H270M210 126H270M210 190H270M210 254H270M270 62V254"/>
-<rect class="yb" x="270" y="120" width="150" height="76" rx="12"/><text class="k" x="290" y="152">API gateway</text><text class="k" x="290" y="172" style="font-weight:500;font-size:12px">Auth, SSO, MFA, rate limits</text>
-<path class="ln" d="M420 158H470"/>
-<text class="s" x="470" y="24">DOMAIN SERVICES (MODULAR)</text>
-<g><rect class="bx" x="470" y="36" width="170" height="44" rx="10"/><text class="t" x="486" y="63">Onboarding</text>
-<rect class="bx" x="650" y="36" width="170" height="44" rx="10"/><text class="t" x="666" y="63">Commerce</text>
-<rect class="bx" x="470" y="90" width="170" height="44" rx="10"/><text class="t" x="486" y="117">Orders</text>
-<rect class="bx" x="650" y="90" width="170" height="44" rx="10"/><text class="t" x="666" y="117">Finance</text>
-<rect class="bx" x="470" y="144" width="170" height="44" rx="10"/><text class="t" x="486" y="171">CRM and messaging</text>
-<rect class="bx" x="650" y="144" width="170" height="44" rx="10"/><text class="t" x="666" y="171">Inventory, delivery</text>
-<rect class="bx" x="470" y="198" width="170" height="44" rx="10"/><text class="t" x="486" y="225">Learning, funding</text>
-<rect class="bx" x="650" y="198" width="170" height="44" rx="10"/><text class="t" x="666" y="225">Reporting and BI</text></g>
-<path class="ln" d="M820 140H860M860 80V300"/>
-<text class="s" x="880" y="24">DATA AND OPERATIONS</text>
-<rect class="bx" x="880" y="36" width="200" height="52" rx="10"/><text class="t" x="896" y="60">Tenant-isolated DB</text><text class="s" x="896" y="78">Encrypted at rest</text>
-<rect class="bx" x="880" y="100" width="200" height="52" rx="10"/><text class="t" x="896" y="124">Document store</text><text class="s" x="896" y="142">CIPC, SARS, B-BBEE</text>
-<rect class="bx" x="880" y="164" width="200" height="52" rx="10"/><text class="t" x="896" y="188">Queue and webhooks</text><text class="s" x="896" y="206">Async workflows</text>
-<rect class="bx" x="880" y="228" width="200" height="52" rx="10"/><text class="t" x="896" y="252">Logs, audit, backups</text><text class="s" x="896" y="270">RTO 4h, RPO 1h</text>
-<text class="s" x="20" y="326">EXTERNAL INTEGRATIONS</text>
-<g><rect class="bx" x="20" y="338" width="150" height="48" rx="10"/><text class="t" x="34" y="367">Payment gateway</text>
-<rect class="bx" x="182" y="338" width="150" height="48" rx="10"/><text class="t" x="196" y="367">WhatsApp Cloud API</text>
-<rect class="bx" x="344" y="338" width="150" height="48" rx="10"/><text class="t" x="358" y="367">Zoho CRM, Books</text>
-<rect class="bx" x="506" y="338" width="150" height="48" rx="10"/><text class="t" x="520" y="367">Couriers, maps, GPS</text>
-<rect class="bx" x="668" y="338" width="150" height="48" rx="10"/><text class="t" x="682" y="367">ID and CIPC checks</text>
-<rect class="bx" x="830" y="338" width="150" height="48" rx="10"/><text class="t" x="844" y="367">SMS, email, e-sign</text></g>
-</svg></div>
+<div class="lbl"><b>04</b>Architecture</div>
+<h2 class="big" data-reveal style="max-width:900px">API-first and multi-tenant. Modular by design.</h2>
+<p class="lead rise" style="margin-top:20px">This prototype runs in your browser so it opens with no setup. In production the same flows run on this architecture (RFQ section 5).</p>
+<div class="arch rise" id="archbox"></div>
 </div></section>
 
-<section class="sec light"><div class="wrap">
-<div class="eyebrow" style="color:#080808">Track record</div>
-<h2 data-reveal>Delivered before: web, chatbots and hosted-checkout donations</h2>
-<p class="lead rise" style="margin:14px 0 24px">NHL Group built an integrated website with a website chatbot and a WhatsApp assistant that collects a donation amount and hands the donor to a hosted payment page. The WhatsApp ordering flow in this prototype uses the same hand-off pattern, so card details never touch the chat. Reference details are provided in the portfolio document.</p>
+<section class="sec" style="border-top:1px solid var(--ink-5)"><div class="wrap quote">
+<div><div class="lbl"><b>05</b>Delivered before</div></div>
+<div><p class="q rise">We have shipped this pattern before: a website, two chatbots and a donation flow that hands the donor from WhatsApp to a hosted checkout page.</p>
+<p class="s rise">The ordering flow in this prototype uses the same hand-off, so card details never touch the chat. Client reference details are in the portfolio document.</p></div>
 </div></section>
 
-<section class="sec" style="background:radial-gradient(700px 300px at 50% 100%,#FED00433,transparent 70%),var(--ink-0)"><div class="wrap" style="text-align:center">
-<h2 data-reveal style="max-width:760px;margin:0 auto 20px">Open the console and run an order end to end</h2>
-<div class="rise"><span id="ctafoot"></span></div></div></section>
+<section class="cta-sec"><div class="wrap">
+<div class="lbl"><b>06</b>Your turn</div>
+<h2 data-reveal>Place an order. Watch it travel.</h2>
+<span id="ctafoot"></span></div></section>
 
-<footer><div class="wrap">
-<p>NHL Group (Pty) Ltd. Prototype for RFQ AHZ/ICT/2026/001. AutoHubZA name and logo are used solely to identify the procurement this prototype responds to. All businesses, people, orders and prices shown are fictional sample data. The checkout is a simulation and is not connected to any payment provider.</p></div></footer>
-<script src="shared.js"></script>
+<footer><div class="wrap"><div class="cols">
+<div><img src="assets/logo.png" alt="AutoHubZA"><p style="margin-top:18px;max-width:340px">Township Enterprise Digital Ecosystem. Connecting enterprises. Enabling growth. Transforming local economies.</p></div>
+<div><h5>Prototype</h5><a href="app.html">Open the console</a><a href="#coverage">RFQ coverage</a><a href="#arch">Architecture</a></div>
+<div><h5>Response</h5><p>NHL Group (Pty) Ltd</p><p>RFQ AHZ/ICT/2026/001</p><p>Closing 18 December 2026, 17:00 SAST</p></div></div>
+<p class="fine">The AutoHubZA name and logo appear solely to identify the procurement this prototype responds to. All businesses, people, orders and prices are fictional sample data. The checkout is a simulation and is not connected to any payment provider.</p></div></footer>
+
+<script src="shared.js"></script><script src="fx.js"></script>
 <script>
-const open=(l,c)=>arrowBtn(l,c,'href="app.html"');
+/* preloader */
+const pre=$('#pre');
+if(sessionStorage.getItem('ahz_pre')||REDUCE){pre.remove();__ready()}else{sessionStorage.setItem('ahz_pre','1');setTimeout(()=>{pre.classList.add('done');setTimeout(__ready,500);setTimeout(()=>pre.remove(),1500)},1300)}
+/* buttons */
+const go=(l,c,a='')=>arrowBtn(l,c,`href="app.html${a}" data-magnet`);
 $('#navcta').innerHTML=arrowBtn('Open console','btn--g btn--s','href="app.html"');
-$('#herocta').innerHTML=open('Open the console','btn--y');$('#ctafoot').innerHTML=open('Open the console','btn--y');
-$('#tk').innerHTML=Array(2).fill(['Enterprise onboarding','Multi-vendor marketplace','WhatsApp ordering','Hosted checkout','Order tracking','Settlements','Live reporting','Role-based access'].map(t=>`<li>${t}</li>`).join('')).join('');
-const C=[['users','Enterprise onboarding','Register a business, run verification checks, detect duplicates, issue a unique ID.','#onboarding'],
-['store','Multi-vendor marketplace','Browse vendor catalogues, build a cart, split orders per vendor.','#market'],
-['chat','WhatsApp assistant','Browse, order and get a secure payment link in a chat. Includes isiZulu and human hand-off.','#whatsapp'],
-['box','Order management','Six-stage lifecycle from placement to proof of delivery.','#orders'],
-['card','Finance and settlements','Payments, VAT, platform commission and vendor payouts.','#finance'],
-['chart','Dashboard and roles','Admin, vendor and customer views over one tenant-aware data set.','#overview']];
-$('#cards').innerHTML=C.map(c=>`<a class="card rise" href="app.html${c[3]}"><div class="art"><svg viewBox="0 0 24 24">${P[c[0]]}</svg></div><div class="cap"><h3>${c[1]}</h3><p>${c[2]}</p></div></a>`).join('');
-const M=[['3.1','Enterprise onboarding','2 MVP','Working'],['3.2','Incubation and mentorship','3','Proposal'],['3.3','Buying consortium','4','Proposal'],['3.4','Multi-vendor commerce','2 MVP','Working'],['3.5','Website builder','3','Proposal'],['3.6','Learning management','3','Proposal'],['3.7','Market access and tenders','4','Proposal'],['3.8','Vendor management','2 MVP','Working (catalogue, vendor view)'],['3.9','Inventory and warehouses','4','Proposal'],['3.10','Last-mile delivery','4','Working (dispatch and proof of delivery stages)'],['3.11','Funding access','3','Proposal'],['3.12','Human resources','3','Proposal'],['3.13','CRM','2 MVP','Working (support tickets from WhatsApp)'],['3.14','WhatsApp Business','4','Working (simulated channel)'],['3.15','Digital marketing','4','Proposal'],['3.16','Order management','2 MVP','Working'],['3.17','Finance and transactions','2 MVP','Working (simulated gateway)'],['3.18','Compliance and formalisation','3','Working (document checklist, maturity score)'],['3.19','Shared facilities and assets','4','Proposal'],['3.20','Business intelligence and AI','2 to 5','Working (dashboards); AI in proposal'],['4','Roles and permissions','2 MVP','Working (3 role views)']];
-$('#cov').innerHTML=M.map(m=>`<tr><td>${m[0]}</td><td><b>${m[1]}</b></td><td>${m[2]}</td><td><span class="tag ${m[3].startsWith('Working')?'ok':'warn'}">${m[3].startsWith('Working')?'Working':'In proposal'}</span> <span class="muted" style="color:#5C5C5C">${m[3].startsWith('Working')&&m[3].length>7?m[3].slice(7):''}</span></td></tr>`).join('');
+$('#herocta').innerHTML=go('Open the console','btn--y')+' <a class="btn btn--k" href="#modules" style="margin-left:10px" data-magnet><span class="btn__label" data-scramble>See the modules</span></a>';
+$('#ctafoot').innerHTML=go('Open the console','btn--y');
+$('#tk').innerHTML=Array(2).fill(['Enterprise onboarding','Multi-vendor marketplace','WhatsApp commerce','Hosted checkout','Order tracking','Vendor settlements','Live reporting','Role-based access'].map(t=>`<li>${t}</li>`).join('')).join('');
+/* hero chat loop */
+const hm=$('#hm'),nf=$('#nf'),gmv=$('#gmv');
+const S=[['u','Browse catalogue'],['b','Which category?'],['u','Parts'],['b','Brake pad set (front)  R450\nSoweto Auto Parts Wholesale'],['u','2'],['b','Order ORD-1042 is ready: R900 incl. VAT.<span class="lk">Secure hosted checkout</span>'],['p','Payment of R900 received. The vendor has been notified.']];
+let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe($('#top'));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function bump(from,to){const st=performance.now(),f=t=>{const p=Math.min((t-st)/1100,1),v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));gmv.textContent=R(v).replace(',',' ');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const add=(w,h)=>{const d=document.createElement('div');d.className='hm '+w;d.innerHTML=h;hm.appendChild(d);while(hm.scrollHeight>hm.clientHeight+2&&hm.children.length>1)hm.removeChild(hm.firstChild)};
+(async function loop(){await window.READY;
+ if(REDUCE){S.forEach(s=>add(s[0]==='p'?'b':s[0],s[1]));nf.classList.add('on');return}
+ for(;;){hm.innerHTML='';nf.classList.remove('on');gmv.textContent='R6 529';
+  for(const s of S){while(!vis)await wait(400);await wait(s[0]==='u'?900:1300);if(s[0]==='p'){nf.classList.add('on');bump(6529,7429);add('b',s[1])}else add(s[0],s[1])}
+  await wait(4200)}})();
+/* showcase */
+const MOD=[['Enterprise onboarding','Identity, CIPC and duplicate checks run in seconds, ending in a unique enterprise ID and a maturity score.','#onboarding'],
+['Multi-vendor marketplace','One cart, many vendors. Orders split automatically and each vendor is settled separately.','#market'],
+['WhatsApp commerce','Browse, order and receive a secure payment link in chat. Card details never enter the conversation.','#whatsapp'],
+['Order management','Six stages from placement to proof of delivery, visible to admins, vendors and customers.','#orders'],
+['Finance and settlements','VAT, platform commission and vendor payouts reconcile automatically. Commercial rules are configurable.','#finance'],
+['Dashboards and roles','One tenant-aware data set, three role views. Verified and self-reported outcomes are kept apart.','#overview']];
+const T='<svg viewBox="0 0 24 24">'+P.check+'</svg>';
+const V=[
+`<div class="vh"><span>New enterprise</span><b>Mamelodi Quick Fit</b></div><ul class="chk">${['Identity check, ID checksum','CIPC registration format','Duplicate detection','Compliance documents','Industry and province','Unique ID issued'].map((t,i)=>`<li style="--d:${i}"><i>${T}</i>${t}</li>`).join('')}</ul><div class="big-id"><small>Enterprise ID</small><b>AHZ-GP-000114</b><div class="mat"><i style="--w:85%"></i></div><small>Maturity score 85 / 100</small></div>`,
+`<div class="vh"><span>Catalogue</span><b>5 vendors, 10 products</b></div><div class="tiles">${[['Brake pad set','Soweto Auto Parts','R450'],['Engine oil 5L','Kasi Lubricants Co-op','R389'],['Tyre 195/65 R15','Mamelodi Tyre and Rim','R890'],['Full valet','Durban Detailing Hub','R220']].map(t=>`<div class="tile"><div class="ph"></div><b>${t[0]}</b><small>${t[1]}</small><span>${t[2]}</span></div>`).join('')}</div><div class="split"><div>Soweto Auto Parts<b>R450</b></div><div>Kasi Lubricants Co-op<b>R389</b></div><div>Total incl. VAT, one payment<b>R839</b></div></div>`,
+`<div class="vh"><span>WhatsApp Business</span><b>AutoHubZA</b></div><div class="bub">${[['u','Browse catalogue'],['b','Which category?'],['u','Parts'],['b','Brake pad set (front)  R450'],['u','2'],['b','Order ORD-1042 is ready: R900 incl. VAT.<span class="lk">Secure hosted checkout</span>']].map((m,i)=>`<div class="hm ${m[0]}" style="--d:${i}">${m[1]}</div>`).join('')}</div>`,
+`<div class="vh"><span>Order</span><b>ORD-1042 / R900</b></div><div class="tl">${['Placed','Payment verified','Vendor accepted','Picking and packing','Dispatched','Delivered with proof'].map((t,i)=>`<div style="--d:${i}"><i></i><span>${t}</span><small>${['09:41','09:42','09:50','10:20','11:05','11:48'][i]}</small></div>`).join('')}</div>`,
+`<div class="vh"><span>Settlements</span><b>Commission 8.0%</b></div><div class="hb">${[['Soweto Auto Parts',92,'R2 710'],['Mamelodi Tyre and Rim',78,'R2 288'],['Kasi Lubricants Co-op',44,'R1 289'],['Durban Detailing Hub',30,'R880'],['Khayelitsha Panel',18,'R521']].map((r,i)=>`<div style="--d:${i}"><span>${r[0]}</span><span class="t"><i style="--w:${r[1]}%"></i></span><b>${r[2]}</b></div>`).join('')}</div><div class="split"><div>Indicative net payout to vendors<b>R7 688</b></div><div>Platform commission<b>R670</b></div></div>`,
+`<div class="vh"><span>Platform admin</span><b>Dashboard</b></div><div class="kp"><div><small>Enterprises</small><b>14</b></div><div><small>Orders</small><b>5</b></div><div><small>GMV</small><b>R6 529</b></div></div><div class="hb">${[['Gauteng',90],['KwaZulu-Natal',60],['Limpopo',60],['Western Cape',60],['Eastern Cape',30]].map((r,i)=>`<div style="--d:${i}"><span>${r[0]}</span><span class="t"><i style="--w:${r[1]}%"></i></span><b></b></div>`).join('')}</div><div class="split"><div>Jobs created or sustained<b>67 self-reported</b></div></div>`];
+$('#sl').innerHTML=MOD.map((m,i)=>`<li data-i="${i}"><span class="n">0${i+1}</span><div><h3>${m[0]}</h3><p>${m[1]}</p><a href="app.html${m[2]}">Open module ${ic('arrow')}</a></div></li>`).join('');
+$('#sv').innerHTML=V.map((v,i)=>`<div class="vis" data-v="${i}">${v}</div>`).join('');
+window.showN=MOD.length;let cur=-1;
+window.showSet=i=>{i=Math.max(0,Math.min(MOD.length-1,i));if(i===cur)return;cur=i;$$('#sl li').forEach((l,k)=>l.classList.toggle('on',k===i));$$('#sv .vis').forEach((l,k)=>l.classList.toggle('on',k===i))};
+showSet(0);
+$$('#sl li').forEach(l=>l.onclick=e=>{if(e.target.closest('a'))return;const i=+l.dataset.i;if(innerWidth<=900)return showSet(i);const s=$('#show'),y=s.offsetTop+(i+.5)/MOD.length*(s.offsetHeight-innerHeight)+1;window.LENIS?LENIS.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})});
+/* coverage */
+const M=[['3.1','Enterprise onboarding','2 MVP',1],['3.2','Incubation and mentorship','3',0],['3.3','Buying consortium','4',0],['3.4','Multi-vendor commerce','2 MVP',1],['3.5','Website builder','3',0],['3.6','Learning management','3',0],['3.7','Market access and tenders','4',0],['3.8','Vendor management','2 MVP',1],['3.9','Inventory and warehouses','4',0],['3.10','Last-mile delivery','4',1],['3.11','Funding access','3',0],['3.12','Human resources','3',0],['3.13','CRM','2 MVP',1],['3.14','WhatsApp Business','4',1],['3.15','Digital marketing','4',0],['3.16','Order management','2 MVP',1],['3.17','Finance and transactions','2 MVP',1],['3.18','Compliance and formalisation','3',1],['3.19','Shared facilities and assets','4',0],['3.20','Business intelligence and AI','2 to 5',1],['4','Roles and permissions','2 MVP',1]];
+const NOTE={'3.8':'catalogue and vendor view','3.10':'dispatch and proof of delivery','3.13':'tickets from WhatsApp','3.14':'simulated channel','3.17':'simulated gateway','3.18':'checklist and maturity score','3.20':'dashboards; AI in proposal','4':'three role views'};
+$('#cov').innerHTML=M.map(m=>`<div class="row2 rise"><span class="r">${m[0]}</span><h4>${m[1]}</h4><span class="ph">Phase ${m[2]}</span><span class="st ${m[3]?'ok':''}"><i></i>${m[3]?'Working'+(NOTE[m[0]]?' / '+NOTE[m[0]]:''):'In proposal'}</span></div>`).join('');
+/* architecture */
+const box=(x,y,w,h,t,s)=>`<g class="nd"><rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text class="t" x="${x+16}" y="${y+(s?h/2-3:h/2+5)}">${t}</text>${s?`<text class="s" x="${x+16}" y="${y+h/2+15}">${s}</text>`:''}</g>`;
+const ch=['Web and PWA','WhatsApp Business','Android and iOS','Vendor and driver apps'],sv=['Onboarding','Commerce','Orders','Finance','CRM and messaging','Inventory, delivery','Learning, funding','Reporting and BI'],dt=[['Tenant-isolated database','Encrypted at rest'],['Document store','CIPC, SARS, B-BBEE'],['Queue and webhooks','Async workflows'],['Logs, audit, backups','RTO 4h, RPO 1h']],ex=['Payment gateway','WhatsApp Cloud API','Zoho CRM, Books','Couriers, maps, GPS','ID and CIPC checks','SMS, email, e-sign'];
+$('#archbox').innerHTML=`<svg viewBox="0 0 1100 420" role="img" aria-label="Architecture: channels, API gateway, domain services, data, integrations"><style>.t{font:600 14px 'Bai Jamjuree',sans-serif;fill:#EDEDED}.s{font:400 12px Inter,sans-serif;fill:#A1A1A1}.k{font:600 14px 'Bai Jamjuree',sans-serif;fill:#080808}.l{font:500 11px Geist,sans-serif;fill:#A1A1A1;letter-spacing:.14em}</style>
+<text class="l" x="20" y="22">CHANNELS</text><text class="l" x="470" y="22">DOMAIN SERVICES</text><text class="l" x="880" y="22">DATA AND OPERATIONS</text><text class="l" x="20" y="410">EXTERNAL INTEGRATIONS</text>
+${ch.map((c,i)=>box(20,36+i*64,190,52,c)).join('')}
+<rect x="270" y="120" width="150" height="76" rx="12" fill="#FED004"/><text class="k" x="290" y="152">API gateway</text><text class="k" x="290" y="172" style="font-weight:500;font-size:12px">Auth, SSO, MFA</text>
+${sv.map((c,i)=>box(470+(i%2)*180,36+Math.floor(i/2)*54,170,44,c)).join('')}
+${dt.map((c,i)=>box(880,36+i*64,200,52,c[0],c[1])).join('')}
+${ex.map((c,i)=>box(20+i*162,338,150,48,c)).join('')}
+<path class="ln" pathLength="1" d="M210 62H240M210 126H240M210 190H240M210 254H240M240 62V254M240 158H270"/><path class="ln" pathLength="1" d="M420 158H450M450 58V220M450 58H470M450 112H470M450 166H470M450 220H470"/><path class="ln" pathLength="1" d="M820 140H850M850 62V254M850 62H880M850 126H880M850 190H880M850 254H880"/><path class="ln" pathLength="1" d="M345 196V300M95 300H1000M95 300V338M257 300V338M419 300V338M581 300V338M743 300V338M905 300V338"/></svg>`;
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){$('#archbox').classList.add('in');o.disconnect()}},{threshold:.3}).observe($('#archbox'));
 initFx();
 $$('[data-count]').forEach(el=>{if(REDUCE)return;const end=+el.dataset.count,dec=+el.dataset.dec||0,suf=el.dataset.suf||'';
  new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const st=performance.now();
-  const f=t=>{const p=Math.min((t-st)/1600,1),v=end*(1-Math.pow(1-p,3));el.textContent=v.toLocaleString('en-ZA',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe(el)});
+  const f=t=>{const p=Math.min((t-st)/1600,1),v=end*(1-Math.pow(1-p,3));el.textContent=v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe(el)});
 </script></body></html>
