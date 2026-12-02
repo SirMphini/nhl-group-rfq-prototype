@@ -1,7 +1,11 @@
 /* Luxury refinement layer shared by landing, console and checkout */
 .notice{background:var(--ink-0);color:var(--grey-2);border-bottom:1px solid var(--ink-5);font:500 11px/32px Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .notice:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle}
-.logo{background:none;padding:0;border-radius:0}.logo img{height:38px;width:auto}
+.logo{background:none;padding:0;border-radius:0;position:relative}.logo img{height:38px;width:auto}
+.logo:after{content:"";position:absolute;inset:-7px -12px;border:1.5px solid var(--accent);border-radius:10px;opacity:0;transform:scale(.9);pointer-events:none}
+.logo.ping:after{animation:ping 1s var(--ease-out) forwards}
+@keyframes ping{0%{opacity:0;transform:scale(.9)}28%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.logo.ping:after{animation:none}}
 .side .logo img{height:34px}
 .sec{padding:130px 0}
 .eyebrow:before{display:none}
