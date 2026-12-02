@@ -5,7 +5,14 @@
 .logo:after{content:"";position:absolute;inset:-7px -12px;border:1.5px solid var(--accent);border-radius:10px;opacity:0;transform:scale(.9);pointer-events:none}
 .logo.ping:after{animation:ping 1s var(--ease-out) forwards}
 @keyframes ping{0%{opacity:0;transform:scale(.9)}28%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
-@media(prefers-reduced-motion:reduce){.logo.ping:after{animation:none}}
+.nhl{display:inline-flex;position:relative;border-radius:8px}
+.nhl img{display:block;width:auto;transition:transform .6s var(--ease-out)}.nhl:hover img{transform:translateY(-2px)}
+.nhl:after{content:"";position:absolute;inset:-5px -9px;border:1.5px solid #00AEEF;border-radius:10px;opacity:0;transform:scale(.9);pointer-events:none}
+.nhl.ping:after{animation:ping 1s var(--ease-out) forwards}
+.side-by{margin-top:auto;padding:18px 14px 0;border-top:1px solid var(--ink-5);display:grid;gap:10px;justify-items:start}
+.side-by small{font:500 10px Geist;letter-spacing:.16em;text-transform:uppercase;color:var(--grey-2)}
+@media(max-width:900px){.side-by{margin-top:0;border:0;padding:0 0 0 14px}}
+@media(prefers-reduced-motion:reduce){.logo.ping:after,.nhl.ping:after{animation:none}}
 .side .logo img{height:34px}
 .sec{padding:130px 0}
 .eyebrow:before{display:none}

@@ -5,8 +5,8 @@ let lenis=null;
 if(html.dataset.smooth&&!reduce)import('https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm').then(m=>{const L=m.default||m.Lenis;lenis=new L({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);window.LENIS=lenis}).catch(()=>{})
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href')==='#')return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-60,duration:1.6}):t.scrollIntoView({behavior:reduce?'auto':'smooth'})});
 /* logo click: ring draws around it, then fades */
-document.addEventListener('click',e=>{const l=e.target.closest('a.logo');if(!l)return;l.classList.remove('ping');void l.offsetWidth;l.classList.add('ping');setTimeout(()=>l.classList.remove('ping'),1050);
- const h=l.getAttribute('href');if(h&&!h.startsWith('#')&&!reduce&&!e.metaKey&&!e.ctrlKey){e.preventDefault();setTimeout(()=>{location.href=h},500)}});
+document.addEventListener('click',e=>{const l=e.target.closest('a.logo,a.nhl');if(!l)return;l.classList.remove('ping');void l.offsetWidth;l.classList.add('ping');setTimeout(()=>l.classList.remove('ping'),1050);
+ const h=l.getAttribute('href');if(l.classList.contains('logo')&&h&&!h.startsWith('#')&&!reduce&&!e.metaKey&&!e.ctrlKey){e.preventDefault();setTimeout(()=>{location.href=h},500)}});
 /* progress + nav hide + parallax + fill text */
 const pr=document.createElement('div');pr.className='progress';document.body.appendChild(pr);
 const nav=document.querySelector('nav.top'),par=[...document.querySelectorAll('[data-parallax]')],fills=[];

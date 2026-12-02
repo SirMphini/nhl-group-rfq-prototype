@@ -52,3 +52,8 @@ function save(silent){localStorage.setItem('ahz_v2',JSON.stringify(DB));if(!sile
 const orderTotal=o=>o.lines.reduce((s,l)=>s+l.qty*l.price,0);
 function createOrder(ch,cart,cust){const id='ORD-'+DB.next++;const o={id,ch,cust,lines:cart.map(c=>({pid:c.pid,name:prod(c.pid).n,vid:prod(c.pid).v,qty:c.qty,price:prod(c.pid).p})),stage:0,ts:Date.now(),pay:null};DB.orders.unshift(o);save();return o}
 load();
+/* NHL Group credit. Set NHL_URL to the company website to make the logo open it in a new tab. */
+const NHL_URL='';
+function nhlLink(h=44){const home=/app\.html|checkout\.html/.test(location.pathname)?'index.html':'#top';
+ return `<a class="nhl" href="${NHL_URL||home}" ${NHL_URL?'target="_blank" rel="noopener"':''} aria-label="NHL Group"><img src="assets/nhl-logo.png" alt="NHL Group" style="height:${h}px"></a>`}
+$$('[data-nhl]').forEach(el=>el.innerHTML=nhlLink(+el.dataset.nhl||44));
