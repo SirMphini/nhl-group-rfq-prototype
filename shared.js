@@ -12,7 +12,7 @@ shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 
 plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',
 file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>',
 pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
-x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/>'};
+truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/>'};
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const arrowBtn=(label,cls,attrs='',tag='a')=>`<${tag} class="btn ${cls}" ${attrs}><span class="btn__label" data-scramble>${label}</span><span class="bi"><svg viewBox="0 0 24 24">${P.arrow}</svg><svg viewBox="0 0 24 24">${P.arrow}</svg></span></${tag}>`;
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,6 +39,8 @@ const PRODUCTS=[{id:'P1',n:'Brake pad set (front)',v:'V1',cat:'Parts',p:450},{id
  {id:'P7',n:'Coolant 5L',v:'V3',cat:'Lubricants',p:145},{id:'P8',n:'Panel filler kit',v:'V4',cat:'Parts',p:275},{id:'P9',n:'Full valet booking',v:'V5',cat:'Services',p:220},{id:'P10',n:'Ceramic polish',v:'V5',cat:'Services',p:210}];
 const STAGES=['Placed','Payment verified','Vendor accepted','Picking and packing','Dispatched','Delivered'];
 const COMM=0.08,VAT=0.15;
+/* Vendor collection points (sample addresses and coordinates) */
+[[-26.2485,27.8540,'Soweto Auto Parts Wholesale, Orlando, Soweto (sample address)'],[-25.7090,28.3570,'Mamelodi Tyre & Rim, Mamelodi East (sample address)'],[-23.9045,29.4689,'Kasi Lubricants Co-op, Polokwane (sample address)'],[-34.0359,18.6780,'Khayelitsha Panel Supplies, Khayelitsha (sample address)'],[-29.8587,31.0218,'Durban Detailing Hub, Durban Central (sample address)']].forEach((a,i)=>Object.assign(VENDORS[i],{lat:a[0],lng:a[1],addr:a[2]}));
 const vend=id=>VENDORS.find(v=>v.id===id),prod=id=>PRODUCTS.find(p=>p.id===id);
 function seed(){const E=[['Thabo Motors','Automotive','Gauteng'],['Zanele Spaza Hub','Retail','KwaZulu-Natal'],['Ubuntu Recyclers','Recycling','Western Cape'],['Limpopo Fresh Farms','Agriculture','Limpopo'],['Siyakha Fabrication','Manufacturing','Eastern Cape'],['Kasi Cuts Events','Events','Gauteng'],['Mpumalanga Eco Tours','Tourism','Mpumalanga'],['Free State Solar','Energy','Free State'],['Bokone Logistics','Logistics','North West'],['Karoo Builders','Construction','Northern Cape'],['Soweto Spray Paint','Automotive','Gauteng'],['Umlazi Bakery','Retail','KwaZulu-Natal'],['Cape Flats Welding','Manufacturing','Western Cape'],['Polokwane Mobile Wash','Mobile services','Limpopo']];
  const ents=E.map((e,i)=>({id:`AHZ-${CODE[e[2]]}-${String(100+i).padStart(6,'0')}`,name:e[0],ind:e[1],prov:e[2],status:i<12?'Approved':'Pending approval',score:55+(i*7)%40,jobs:2+(i*3)%9,ts:Date.now()-i*86400000}));
@@ -46,7 +48,30 @@ function seed(){const E=[['Thabo Motors','Automotive','Gauteng'],['Zanele Spaza 
  const orders=[mk('ORD-1001','Web',[['P1',2],['P6',1]],5),mk('ORD-1002','WhatsApp',[['P4',4]],4),mk('ORD-1003','Web',[['P9',1],['P10',1]],2),mk('ORD-1004','WhatsApp',[['P3',1]],1)];
  return{ents,orders,tk:[],role:'admin',vendor:'V1',next:1005,nextE:114}}
 let DB;
-function load(){try{DB=JSON.parse(localStorage.getItem('ahz_v2'))}catch(e){}if(!DB||!DB.ents){DB=seed();save(true)}}
+/* Delivery and logistics sample data (all positions and records are samples) */
+function seedDelivery(){const h=n=>Date.now()-Math.round(n*3600000),v=id=>VENDORS.find(x=>x.id===id),pt=id=>({addr:v(id).addr,lat:v(id).lat,lng:v(id).lng});
+ const ev=a=>a.map(([status,ts,actor,note])=>({status,ts,actor,note:note||''}));
+ const drivers=[{id:'D1',name:'Sipho Mokoena',phone:'0725550101',vtype:'Motorbike',reg:'JP 21 BK GP',avail:'Available',loc:{lat:-26.2300,lng:27.8700,ts:h(.3),src:'sample'}},
+  {id:'D2',name:'Nomsa Khumalo',phone:'0725550102',vtype:'Bakkie',reg:'HX 52 TL GP',avail:'Available',loc:{lat:-25.7318,lng:28.2940,ts:h(.05),src:'sample'}},
+  {id:'D3',name:'Thabo Ndlovu',phone:'0725550103',vtype:'Van',reg:'KD 19 ZP GP',avail:'Unavailable',loc:null},
+  {id:'D4',name:'Lerato Dube',phone:'0725550104',vtype:'Motorbike',reg:'JP 33 RM GP',avail:'Available',loc:{lat:-26.2000,lng:27.9500,ts:h(.4),src:'sample'}}];
+ const base={feePaid:null,issues:[],pod:null,seed:1,distSrc:'estimate'};
+ const deliveries=[
+ {...base,ref:'DLV-2026-0101',orderId:'ORD-1001',vendorId:'V1',customer:'Sample customer',recipient:'T. Mahlangu',phone:'0825550111',instructions:'Reception desk, ask for Thabo.',type:'standard',pickup:pt('V1'),dest:{addr:'12 Rivonia Road, Sandton (sample address)',lat:-26.1076,lng:28.0567},distKm:29,fee:140,feePaid:{ref:'SIM-DLV-0101',ts:h(30),sim:true},status:'Delivered',driverId:'D1',created:h(30),updated:h(25.9),collectRef:'COL-0101',
+  events:ev([['Delivery requested',h(30),'Customer'],['Driver assigned',h(29),'Dispatch (admin)','Assigned to Sipho Mokoena'],['Accepted',h(28.5),'Driver Sipho Mokoena'],['Collected',h(27),'Driver Sipho Mokoena','Stock handover: 2 x Brake pad set (front)'],['In transit',h(26.8),'Driver Sipho Mokoena'],['Arrived',h(26),'Driver Sipho Mokoena'],['Delivered',h(25.9),'Driver Sipho Mokoena','Delivered to recipient']]),
+  locs:[{lat:-26.1076,lng:28.0567,ts:h(26),src:'sample'}],pod:{recipient:'T. Mahlangu',type:'Delivery code',ts:h(25.9),note:'Code confirmed (sample record)'}},
+ {...base,ref:'DLV-2026-0102',orderId:'ORD-1002',vendorId:'V2',customer:'Sample customer',recipient:'N. Pillay',phone:'0825550112',instructions:'Gate code 4455, call on arrival.',type:'express',pickup:pt('V2'),dest:{addr:'220 Church Street, Pretoria (sample address)',lat:-25.7545,lng:28.2314},distKm:12,fee:136,status:'In transit',driverId:'D2',created:h(5),updated:h(.6),collectRef:'COL-0102',
+  events:ev([['Delivery requested',h(5),'Customer'],['Driver assigned',h(4.8),'Dispatch (admin)','Assigned to Nomsa Khumalo'],['Accepted',h(4.6),'Driver Nomsa Khumalo'],['Collected',h(4),'Driver Nomsa Khumalo','Stock handover: 4 x Tyre 195/65 R15'],['In transit',h(.6),'Driver Nomsa Khumalo']]),
+  locs:[{lat:-25.7318,lng:28.2940,ts:h(.05),src:'sample'}]},
+ {...base,ref:'DLV-2026-0103',orderId:null,vendorId:null,customer:'Sample customer',recipient:'M. Sithole',phone:'0825550113',instructions:'Leave with security.',type:'standard',pickup:{addr:'Orlando Hardware, Soweto (sample address)',lat:-26.2380,lng:27.9060},dest:{addr:'45 Ontdekkers Road, Alberton (sample address)',lat:-26.2708,lng:28.1123},distKm:8,fee:85,status:'Delivery requested',driverId:null,created:h(.3),updated:h(.3),collectRef:'COL-0103',events:ev([['Delivery requested',h(.3),'Customer']]),locs:[]},
+ {...base,ref:'DLV-2026-0104',orderId:'ORD-1004',vendorId:'V1',customer:'Sample customer',recipient:'L. Zulu',phone:'0825550114',instructions:'',type:'scheduled',pickup:pt('V1'),dest:{addr:'1 Jan Smuts Avenue, Braamfontein (sample address)',lat:-26.1952,lng:28.0340},distKm:12,fee:77,status:'Driver assigned',driverId:'D4',created:h(2),updated:h(.7),collectRef:'COL-0104',schedAt:Date.now()+7200000,
+  events:ev([['Delivery requested',h(2),'Customer'],['Driver assigned',h(.7),'Dispatch (admin)','Assigned to Lerato Dube']]),locs:[]}];
+ const notifs=[];deliveries.forEach(d=>d.events.forEach(e=>notifs.push({id:'N'+(notifs.length+1),ref:d.ref,event:'delivery.'+e.status.toLowerCase().replace(/ /g,'_'),text:e.status,to:{name:d.recipient,phone:d.phone},channels:['whatsapp','sms','email'],template:'delivery_'+e.status.toLowerCase().replace(/ /g,'_'),params:{ref:d.ref,status:e.status},ts:e.ts,demo:true})));
+ notifs.sort((a,b)=>b.ts-a.ts);
+ return{drivers,deliveries,notifs,nn:notifs.length,dnext:105,cnext:105,dset:{mode:'band',fixed:60,expressUp:60,schedDisc:10}}}
+function load(){try{DB=JSON.parse(localStorage.getItem('ahz_v2'))}catch(e){}if(!DB||!DB.ents){DB=seed();save(true)}
+ if(!DB.drivers){Object.assign(DB,seedDelivery());save(true)}
+ /* backfill coordinates for vendors in older stored data is not needed: vendors are static */}
 let bc;try{bc=new BroadcastChannel('ahz2')}catch(e){}
 function save(silent){localStorage.setItem('ahz_v2',JSON.stringify(DB));if(!silent&&bc)bc.postMessage('sync')}
 const orderTotal=o=>o.lines.reduce((s,l)=>s+l.qty*l.price,0);

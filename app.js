@@ -1,8 +1,8 @@
 /* AutoHubZA prototype console. Data layer is in shared.js (localStorage stands in for the API/database). */
 const TABS=[['overview','Dashboard','chart',['admin','vendor']],['onboarding','Onboarding','users',['admin']],['market','Marketplace','store',['admin','vendor','customer']],
- ['whatsapp','WhatsApp','chat',['admin','customer']],['orders','Orders','box',['admin','vendor','customer']],['finance','Finance','card',['admin','vendor']]];
-const ROLES=[['admin','Platform admin'],['vendor','Vendor'],['customer','Customer']];
-const TITLES={overview:'Dashboard',onboarding:'Enterprise onboarding',market:'Multi-vendor marketplace',whatsapp:'WhatsApp Business',orders:'Order management',finance:'Finance and settlements'};
+ ['whatsapp','WhatsApp','chat',['admin','customer']],['orders','Orders','box',['admin','vendor','customer']],['finance','Finance','card',['admin','vendor']],['delivery','Delivery &amp; Logistics','truck',['admin','vendor','customer','driver']]];
+const ROLES=[['admin','Platform admin'],['vendor','Vendor'],['customer','Customer'],['driver','Driver']];
+const TITLES={overview:'Dashboard',onboarding:'Enterprise onboarding',market:'Multi-vendor marketplace',whatsapp:'WhatsApp Business',orders:'Order management',finance:'Finance and settlements',delivery:'Delivery and logistics'};
 let tab=(location.hash||'#overview').slice(1),cart=JSON.parse(sessionStorage.getItem('ahz_cart')||'[]'),cat='All';
 const V=$('#view');
 const comm=()=>DB.comm??COMM;
@@ -20,13 +20,13 @@ function shell(){
  let vs=$('#vsel');if(DB.role==='vendor'){if(!vs){vs=document.createElement('select');vs.id='vsel';vs.style.width='auto';vs.setAttribute('aria-label','Vendor');$('#role').parentNode.prepend(vs);vs.onchange=()=>{DB.vendor=vs.value;save(true);render()}}
   vs.innerHTML=VENDORS.map(v=>`<option value="${v.id}" ${v.id===DB.vendor?'selected':''}>${esc(v.name)}</option>`).join('')}else if(vs)vs.remove();
  $('#title').textContent=TITLES[tab];$('#cartn').textContent=`Cart (${cart.reduce((s,c)=>s+c.qty,0)})`;
- $('#cartbtn').style.display=DB.role==='vendor'?'none':'';
+ $('#cartbtn').style.display=['vendor','driver'].includes(DB.role)?'none':'';
 }
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const r=e.target.closest('[data-role]');if(r){DB.role=r.dataset.role;save(true);go(tab)}});
-function render(){shell();({overview:vOverview,onboarding:vOnboarding,market:vMarket,whatsapp:vWhatsApp,orders:vOrdersView,finance:vFinance})[tab]();initFx(V);drawCart();countKpis()}
+function render(){shell();if(tab!=='delivery')dvStopAll();({overview:vOverview,onboarding:vOnboarding,market:vMarket,whatsapp:vWhatsApp,orders:vOrdersView,finance:vFinance,delivery:vDelivery})[tab]();initFx(V);drawCart();countKpis()}
 function countKpis(){if(REDUCE)return;$$('.kpi b').forEach(el=>{const t=el.textContent.trim(),m=t.match(/^(R?)([\d\s .,]+)$/);if(!m)return;const end=parseFloat(m[2].replace(/[\s ]/g,'').replace(',','.'));if(!isFinite(end))return;const st=performance.now(),f=x=>{const p=Math.min((x-st)/1200,1),v=end*(1-Math.pow(1-p,3));if(p<1){el.textContent=m[1]?R(Math.round(v)):Math.round(v);requestAnimationFrame(f)}else el.textContent=t};requestAnimationFrame(f)})}
 function onSync(){const keep=document.activeElement;load();shell();drawCart();
- if(tab==='onboarding')drawEnts();else if(tab==='whatsapp'){}else render();checkPaid()}
+ if(tab==='onboarding')drawEnts();else if(tab==='whatsapp'){}else if(tab==='delivery')dvSync();else render();checkPaid()}
 bc&&(bc.onmessage=onSync);addEventListener('storage',e=>{if(e.key==='ahz_v2')onSync()});addEventListener('hashchange',()=>go(location.hash.slice(1)||'overview'));
 
 /* ---------- dashboard ---------- */
@@ -40,6 +40,7 @@ function vOverview(){
  <div class="g2">${vendor?'':`<div class="panel"><h4>Enterprises by province</h4>${bars(pc,Math.max(1,...pc.map(x=>x[1])))}</div>`}
  <div class="panel"><h4>Orders by stage</h4>${bars(sc,Math.max(1,...sc.map(x=>x[1])))}</div></div>
  ${vendor?'':`<div class="panel"><h4>Impact reporting</h4><div class="row"><span class="tag warn">Self-reported</span><span>${jobs} jobs created or sustained across ${DB.ents.length} enterprises</span></div><p class="muted" style="margin-top:8px">RFQ section 9 requires verified and self-reported outcomes to be reported separately. In production, verification evidence is attached per enterprise and only then moves a figure into the verified column.</p></div>`}
+ ${dvKpiHtml()}
  <div class="panel"><h4>Recent orders</h4><div class="tbl"><table><thead><tr><th>Order</th><th>Channel</th><th>Value</th><th>Stage</th></tr></thead><tbody>${os.slice(0,6).map(o=>`<tr><td>${o.id}</td><td>${o.ch}</td><td>${R(oTot(o))}</td><td><span class="tag ${o.stage?'ok':'warn'}">${STAGES[o.stage]}</span></td></tr>`).join('')||'<tr><td colspan="4" class="muted">No orders yet.</td></tr>'}</tbody></table></div></div>`}
 
 /* ---------- onboarding ---------- */
@@ -108,9 +109,14 @@ function vOrdersView(){
   <p class="muted">${STAGES.map((s,i)=>i===o.stage?`<b style="color:#fff">${s}</b>`:s).join(' &rarr; ')}</p>
   <div style="margin:10px 0">${Object.entries(by).map(([v,ls])=>`<div class="muted"><b style="color:#fff">${esc(vend(v).name)}</b>: ${ls.map(l=>`${l.qty} x ${esc(l.name)}`).join(', ')}</div>`).join('')}</div>
   <div class="row">${o.stage===0?`<a class="btn btn--y btn--s" href="checkout.html?order=${o.id}"><span class="btn__label">Pay now</span></a><span class="muted">Awaiting payment on hosted checkout</span>`
-   :adm&&o.stage<5?`<button class="btn btn--y btn--s" data-adv="${o.id}"><span class="btn__label">${o.stage===4?'Capture proof of delivery':'Mark: '+STAGES[o.stage+1]}</span></button>`:''}
-   ${o.pay?`<span class="muted">Payment ref ${esc(o.pay.ref)}</span>`:''}${o.pod?`<span class="tag ok">Proof of delivery ${o.pod}</span>`:''}</div></div>`}).join(''):'<div class="panel"><p class="muted">No orders yet. Add items in the Marketplace or order through the WhatsApp assistant.</p></div>';
- V.onclick=e=>{const b=e.target.closest('[data-adv]');if(!b)return;const o=DB.orders.find(x=>x.id===b.dataset.adv);o.stage++;if(o.stage===5)o.pod='POD-'+Math.random().toString(36).slice(2,7).toUpperCase();save();vOrdersView();initFx(V);toast(`${o.id}: ${STAGES[o.stage]}`)}}
+   :adm&&o.stage<5&&!dOfOrder(o.id).length?`<button class="btn btn--y btn--s" data-adv="${o.id}"><span class="btn__label">${o.stage===4?'Capture proof of delivery':'Mark: '+STAGES[o.stage+1]}</span></button>`:''}
+   ${o.pay?`<span class="muted">Payment ref ${esc(o.pay.ref)}</span>`:''}${o.pod?`<span class="tag ok">Proof of delivery ${o.pod}</span>`:''}</div>
+  ${dOfOrder(o.id).length||(o.stage>=1&&o.stage<5&&DB.role!=='vendor')?`<div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--ink-5)"><span class="muted">${ic('truck')} Delivery</span>
+   ${dOfOrder(o.id).map(d=>`<button class="btn btn--k btn--s" data-trk="${d.ref}"><span class="btn__label">${d.ref} / ${d.status}</span></button>`).join('')}
+   ${o.stage>=1&&o.stage<5&&DB.role!=='vendor'?[...new Set(o.lines.map(l=>l.vid))].filter(v=>!dOfOrder(o.id).some(d=>d.vendorId===v&&!/Cancel|Fail/.test(d.status))).map(v=>`<button class="btn btn--y btn--s" data-req="${o.id}|${v}"><span class="btn__label">Request delivery: ${esc(vend(v).name.split(' ')[0])}</span></button>`).join(''):''}</div>`:''}</div>`}).join(''):'<div class="panel"><p class="muted">No orders yet. Add items in the Marketplace or order through the WhatsApp assistant.</p></div>';
+ V.onclick=e=>{const q=e.target.closest('[data-req]');if(q){const[oid,vid]=q.dataset.req.split('|');return dvOpen('request',{order:oid,vid})}
+  const t=e.target.closest('[data-trk]');if(t){DV.trk=t.dataset.trk;return dvOpen('track')}
+  const b=e.target.closest('[data-adv]');if(!b)return;const o=DB.orders.find(x=>x.id===b.dataset.adv);o.stage++;if(o.stage===5)o.pod='POD-'+Math.random().toString(36).slice(2,7).toUpperCase();save();vOrdersView();initFx(V);toast(`${o.id}: ${STAGES[o.stage]}`)}}
 
 /* ---------- finance ---------- */
 function vFinance(){
@@ -120,7 +126,7 @@ function vFinance(){
  V.innerHTML=`${adm?`<div class="panel"><h4>Commercial rules</h4><div class="row"><div style="width:220px"><label for="cm">Platform commission (%)</label><input id="cm" type="number" min="0" max="30" step="0.5" value="${(comm()*100).toFixed(1)}"></div><span class="muted" style="max-width:420px">Administrators change commercial rules without redevelopment (RFQ section 9). Settlements below recalculate instantly.</span></div></div>`:''}
  <div class="panel"><h4>Vendor settlements (indicative)</h4><div class="tbl"><table><thead><tr><th>Vendor</th><th>Gross sales</th><th>Commission</th><th>Net payout</th></tr></thead><tbody>${set.map(s=>`<tr><td>${esc(s[0].name)}</td><td>${R(s[1])}</td><td>${R(s[2])}</td><td><b>${R(s[3])}</b></td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${R(set.reduce((a,s)=>a+s[1],0))}</b></td><td><b>${R(set.reduce((a,s)=>a+s[2],0))}</b></td><td><b>${R(set.reduce((a,s)=>a+s[3],0))}</b></td></tr></tbody></table></div>
  <p class="muted" style="margin-top:10px">Multi-vendor payouts must run through an authorised provider (RFQ 3.17). Amounts include VAT; vendor VAT treatment depends on registration status.</p></div>
- <div class="panel"><h4>Transactions and reconciliation</h4><div class="tbl"><table><thead><tr><th>Order</th><th>Reference</th><th>Channel</th><th>Amount</th><th>VAT incl.</th><th>Status</th></tr></thead><tbody>${paid.map(o=>`<tr><td>${o.id}</td><td>${esc(o.pay.ref)}</td><td>${o.ch}</td><td>${R(gross(o))}</td><td>${R(gross(o)*VAT/(1+VAT))}</td><td><span class="tag ok">Reconciled</span></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No payments yet.</td></tr>'}</tbody></table></div></div>`;
+ <div class="panel"><h4>Transactions and reconciliation</h4><div class="tbl"><table><thead><tr><th>Order</th><th>Reference</th><th>Channel</th><th>Amount</th><th>VAT incl.</th><th>Status</th></tr></thead><tbody>${paid.map(o=>`<tr><td>${o.id}</td><td>${esc(o.pay.ref)}</td><td>${o.ch}</td><td>${R(gross(o))}</td><td>${R(gross(o)*VAT/(1+VAT))}</td><td><span class="tag ok">Reconciled</span></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No payments yet.</td></tr>'}</tbody></table></div></div>`+dvFeesHtml();
  const cm=$('#cm');if(cm)cm.onchange=()=>{DB.comm=Math.min(30,Math.max(0,+cm.value||0))/100;save();vFinance()}}
 
 /* ---------- WhatsApp assistant ---------- */
