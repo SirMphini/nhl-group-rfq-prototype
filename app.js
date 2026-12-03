@@ -2,6 +2,7 @@
 const TABS=[['overview','Dashboard','chart',['admin','vendor']],['onboarding','Onboarding','users',['admin']],['market','Marketplace','store',['admin','vendor','customer']],
  ['whatsapp','WhatsApp','chat',['admin','customer']],['orders','Orders','box',['admin','vendor','customer']],['finance','Finance','card',['admin','vendor']],['delivery','Delivery &amp; Logistics','truck',['admin','vendor','customer','driver']]];
 const ROLES=[['admin','Platform admin'],['vendor','Vendor'],['customer','Customer'],['driver','Driver']];
+const ROLEINFO={admin:'Dashboard, onboarding approvals, orders, finance and the delivery dispatch board. Assign drivers and review sample KPIs.',vendor:'Your catalogue, orders and settlements, and the deliveries collected from your collection point.',customer:'Browse the marketplace, order on the WhatsApp-style assistant, pay on the simulated checkout, request and track a delivery.',driver:'Accept or decline assignments, update delivery stages, share location with consent and capture proof of delivery (synthetic data).'};
 const TITLES={overview:'Dashboard',onboarding:'Enterprise onboarding',market:'Multi-vendor marketplace',whatsapp:'WhatsApp Business',orders:'Order management',finance:'Finance and settlements',delivery:'Delivery and logistics'};
 let tab=(location.hash||'#overview').slice(1),cart=JSON.parse(sessionStorage.getItem('ahz_cart')||'[]'),cat='All';
 const V=$('#view');
@@ -16,7 +17,7 @@ const bars=(rows,max)=>`<div class="bars">${rows.map(([k,v])=>`<div><span>${esc(
 function go(t){if(!allowed(t))t=TABS.find(x=>x[3].includes(DB.role))[0];tab=t;history.replaceState(null,'','#'+t);render()}
 function shell(){
  $('#nav').innerHTML=TABS.filter(t=>t[3].includes(DB.role)).map(t=>`<button class="nv ${t[0]===tab?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span></button>`).join('');
- $('#role').innerHTML=ROLES.map(r=>`<button class="${DB.role===r[0]?'on':''}" data-role="${r[0]}">${r[1]}</button>`).join('');
+ $('#role').innerHTML=ROLES.map(r=>`<button type="button" class="${DB.role===r[0]?'on':''}" data-role="${r[0]}" aria-pressed="${DB.role===r[0]}" title="${esc(ROLEINFO[r[0]])}">${r[1]}</button>`).join('');
  let vs=$('#vsel');if(DB.role==='vendor'){if(!vs){vs=document.createElement('select');vs.id='vsel';vs.style.width='auto';vs.setAttribute('aria-label','Vendor');$('#role').parentNode.prepend(vs);vs.onchange=()=>{DB.vendor=vs.value;save(true);render()}}
   vs.innerHTML=VENDORS.map(v=>`<option value="${v.id}" ${v.id===DB.vendor?'selected':''}>${esc(v.name)}</option>`).join('')}else if(vs)vs.remove();
  $('#title').textContent=TITLES[tab];$('#cartn').textContent=`Cart (${cart.reduce((s,c)=>s+c.qty,0)})`;
@@ -50,9 +51,9 @@ const sampleId=()=>{const b='880101500908';for(let c=0;c<10;c++)if(luhn(b+c))ret
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 function vOnboarding(){
  V.innerHTML=`<div class="g2"><div class="panel"><h4>Register an enterprise</h4>
- <form id="of" class="fg"><div class="full"><button type="button" class="btn btn--k btn--s" id="fill"><span class="btn__label">Fill sample details</span></button></div>
+ <form id="of" class="fg"><p class="muted full">Use fictional details only. Please do not enter real names, ID numbers or registration numbers: press "Fill sample details" instead. Data stays in this browser.</p><div class="full"><button type="button" class="btn btn--k btn--s" id="fill"><span class="btn__label">Fill sample details</span></button></div>
  <div><label for="n">Business name</label><input id="n" required></div><div><label for="ow">Owner</label><input id="ow" required></div>
- <div><label for="idn">SA ID number</label><input id="idn" inputmode="numeric" maxlength="13"></div><div><label for="rg">CIPC registration no.</label><input id="rg" placeholder="2024/123456/07"></div>
+ <div><label for="idn">SA ID number (fictional only)</label><input id="idn" inputmode="numeric" maxlength="13"></div><div><label for="rg">CIPC registration no.</label><input id="rg" placeholder="2024/123456/07"></div>
  <div><label for="ind">Industry</label><select id="ind">${['Automotive','Retail','Agriculture','Manufacturing','Tourism','Recycling','Energy','Logistics','Construction','Professional services','Events','Mobile services'].map(i=>`<option>${i}</option>`).join('')}</select></div>
  <div><label for="pv">Province</label><select id="pv">${PROV.map(p=>`<option>${p}</option>`).join('')}</select></div>
  <div class="full"><label>Documents supplied</label><div class="row"><label class="chk"><input type="checkbox" class="doc" value="CIPC"> CIPC</label><label class="chk"><input type="checkbox" class="doc" value="SARS"> SARS tax status</label><label class="chk"><input type="checkbox" class="doc" value="B-BBEE"> B-BBEE affidavit</label></div></div>
@@ -173,9 +174,44 @@ function vWhatsApp(){
  V.innerHTML=`<div class="wa"><div><div class="phone"><div class="screen"><header><div class="av">AH</div><div><b>AutoHubZA</b><small>Official Business Account (simulated)</small></div></header>
  <div class="msgs" id="wmsgs"></div><div class="qr" id="wq"></div><form class="inp" id="wf"><input id="wi" placeholder="Type a message" autocomplete="off" aria-label="Message"><button aria-label="Send">${ic('send')}</button></form></div></div></div>
  <div><div class="panel"><h4>Try this</h4><ol style="padding-left:18px;color:var(--grey-2)"><li>Tap Browse catalogue, pick a category and a product.</li><li>Choose a quantity, then Checkout.</li><li>Open the secure link, pay on the hosted page, come back here.</li><li>The bot confirms automatically and the order appears in Orders and Finance.</li></ol><p class="muted" style="margin-top:10px">Also try Talk to a person (logs a CRM ticket) and the language switch (isiZulu strings are placeholders for review by a native speaker).</p></div>
- <div class="panel"><h4>Behind the scenes</h4><p class="muted" style="margin-bottom:8px">The calls the production integration would make through the official WhatsApp Business Platform and payment gateway.</p><pre class="log" id="wlog"></pre></div>
+ <div class="panel"><h4>Behind the scenes (simulated log)</h4><p class="muted" style="margin-bottom:8px">The calls the production integration would make through the official WhatsApp Business Platform and payment gateway.</p><pre class="log" id="wlog"></pre></div>
  <div class="panel"><h4>CRM tickets from WhatsApp</h4><div class="tbl"><table><tbody id="wtk"></tbody></table></div></div></div></div>`;
  $('#wf').onsubmit=e=>{e.preventDefault();const i=$('#wi'),v=i.value.trim();if(v){i.value='';onUser(v)}};
  drawChat();drawChips();drawLog();drawTickets();if(!WA.hist.length){WA.notified=true;wlog('webhook conversation.started');menu()}}
 
-if(!allowed(tab))tab='overview';go(tab);
+/* ---------- evaluator guide, start bar, reset ---------- */
+let lastFocus=null;
+function modal(html){const m=$('#guide');$('#gbox').innerHTML=html;lastFocus=document.activeElement;m.classList.add('on');const x=$('#gx');x&&x.focus()}
+function closeModal(){$('#guide').classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function jump(role,t,sub){DB.role=role;save(true);if(sub)DV.sub=sub;closeModal();go(t)}
+const JOURNEY=[['Place order','Customer','Add items in the marketplace, check out, and pay on the simulated checkout page. Then press "Request delivery".','customer','market'],
+ ['Request delivery','Customer','Choose collection and destination, delivery type and see the fee. Use your location or drop a pin on the map.','customer','delivery','request'],
+ ['Dispatch review','Platform administrator','The new delivery appears in the dispatch view with a clear status.','admin','delivery','dispatch'],
+ ['Assign driver','Platform administrator','Select the delivery, choose an available demonstration driver and press Assign.','admin','delivery','dispatch'],
+ ['Accept or reject','Driver','Sign in as the assigned driver (demo). Accept the job, or decline with a reason.','driver','delivery','driver'],
+ ['Collect order','Driver','Mark collected. The activity timeline updates.','driver','delivery','driver'],
+ ['In transit','Driver','Start the trip. Location sharing is a browser demonstration and needs your consent; or use the simulation.','driver','delivery','driver'],
+ ['Complete delivery','Driver','Mark arrived, then record the recipient and proof of delivery using synthetic data.','driver','delivery','driver'],
+ ['Confirm outcome','Customer or administrator','Track the delivery by reference as the customer, or review it in dispatch.','customer','delivery','track']];
+function openGuide(){const own=DB.deliveries.find(d=>!d.seed);
+ modal(`<button class="btn btn--k btn--s mclose" id="gx" type="button" aria-label="Close guide">${ic('x')}</button><h3 id="gtitle">Evaluator guide</h3>
+ <p class="muted">Start here. This is an interactive prototype with fictional data and simulated services. Roles are demonstration access, not user accounts or authentication. Please do not enter real personal data.</p>
+ <h4>Roles you can try</h4><div class="rg">${ROLES.map(r=>`<div><b>${r[1]}</b><p>${esc(ROLEINFO[r[0]])}</p><button type="button" class="btn btn--k btn--s" data-jump="${r[0]}"><span class="btn__label">Switch to ${r[1]}</span></button></div>`).join('')}</div>
+ <h4>Guided demo: order to delivery in nine steps</h4><ol class="jr">${JOURNEY.map((j,i)=>`<li><div><b>${j[0]}</b> <small>${j[1]}</small><small>${j[2]}</small></div><button type="button" class="btn btn--y btn--s" data-step="${i}"><span class="btn__label">Open</span></button></li>`).join('')}</ol>
+ <h4>Demo data</h4><p class="muted" style="margin-bottom:10px">Everything you create is stored in this browser only. To start again, reset the demonstration data.</p><button type="button" class="btn btn--k btn--s" id="gr"><span class="btn__label">Reset demo data</span></button>`);
+ $('#gx').onclick=closeModal;$('#gr').onclick=confirmReset;
+ $$('[data-jump]',$('#gbox')).forEach(b=>b.onclick=()=>jump(b.dataset.jump,{admin:'overview',vendor:'orders',customer:'market',driver:'delivery'}[b.dataset.jump]));
+ $$('[data-step]',$('#gbox')).forEach(b=>b.onclick=()=>{const j=JOURNEY[+b.dataset.step];if(+b.dataset.step===8&&own)DV.trk=own.ref;jump(j[3],j[4],j[5])})}
+function confirmReset(){modal(`<h3 id="gtitle">Reset demo data?</h3><p class="muted" style="margin:10px 0 18px">This clears only the demonstration data this prototype stores in this browser: orders, deliveries, drivers, notifications, cart and settings. It does not affect any production system or other websites. Role switching is not authentication.</p>
+ <div class="row"><button type="button" class="btn btn--y btn--s" id="gy"><span class="btn__label">Yes, reset demo data</span></button><button type="button" class="btn btn--k btn--s" id="gx"><span class="btn__label">Cancel</span></button></div>`);
+ $('#gx').onclick=closeModal;$('#gy').onclick=()=>{[localStorage,sessionStorage].forEach(s=>Object.keys(s).filter(k=>k.startsWith('ahz_')).forEach(k=>s.removeItem(k)));location.replace('app.html?fresh='+Date.now()+'#overview')}}
+function renderStart(){const b=$('#startbar');if(!b)return;if(sessionStorage.getItem('ahz_start')){b.innerHTML='';return}
+ b.innerHTML=`<div class="startbar"><span><b>Start here.</b> Open the demo guide for a nine-step order-to-delivery journey, or switch role at the top right. Roles are demonstrations, not logins. All data is fictional.</span><span class="row"><button type="button" class="btn btn--y btn--s" id="sg"><span class="btn__label">Open demo guide</span></button><button type="button" class="btn btn--k btn--s" id="sd"><span class="btn__label">Dismiss</span></button></span></div>`;
+ $('#sg').onclick=openGuide;$('#sd').onclick=()=>{sessionStorage.setItem('ahz_start','1');renderStart()}}
+$('#guidebtn').onclick=openGuide;$('#resetbtn').onclick=confirmReset;
+$('#guide').addEventListener('click',e=>{if(e.target.id==='guide')closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#guide').classList.contains('on'))closeModal()});
+(function init(){const qp=new URLSearchParams(location.search),r=qp.get('role');
+ if(r&&ROLES.some(x=>x[0]===r)){DB.role=r;save(true)}
+ try{const ps=JSON.parse(sessionStorage.getItem('ahz_dv_preset')||'null');if(ps){sessionStorage.removeItem('ahz_dv_preset');if(!['admin','customer'].includes(DB.role)){DB.role='customer';save(true)}tab='delivery';DV.sub='request';DV.preset=ps}}catch(e){}
+ if(!allowed(tab))tab=TABS.find(x=>x[3].includes(DB.role))[0];go(tab);renderStart();if(qp.get('guide'))openGuide()})();

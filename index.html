@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-smooth="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NHL Group | Working prototype for RFQ AHZ/ICT/2026/001</title>
+<title>NHL Group | Interactive prototype for RFQ AHZ/ICT/2026/001</title>
 <meta name="description" content="Interactive prototype by NHL Group for the AutoHubZA Township Enterprise Digital Ecosystem RFQ.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,14 +19,27 @@
 <div class="stage" data-parallax="-.05" aria-hidden="true">
  <div class="hphone"><div class="hscreen"><header><div class="av">AH</div><div>AutoHubZA<small>Official Business Account (simulated)</small></div></header><div class="hmsgs" id="hm"></div></div></div>
  <div class="fl k"><small>Gross merchandise value</small><b id="gmv">R6 529</b></div>
- <div class="fl n" id="nf"><em>Payment verified</em><b>R900</b><small style="margin-top:6px">ORD-1042 / Vendor notified</small></div>
+ <div class="fl n" id="nf"><em>Payment verified (simulated)</em><b>R900</b><small style="margin-top:6px">ORD-1042 / Vendor notified</small></div>
 </div>
 <div class="wrap">
  <h1><span class="L" data-reveal data-off="0" style="display:block">Connecting</span><span class="L" data-reveal data-off="2" style="display:block">enterprises.</span><span class="L out" data-reveal data-off="4" style="display:block">Enabling growth.</span></h1>
- <p class="lead rise">A working slice of the township enterprise platform described in your RFQ. Onboarding, marketplace, WhatsApp commerce, hosted checkout, orders and reporting, running end to end.</p>
+ <p class="lead rise">An interactive prototype of selected workflows from your RFQ: onboarding, marketplace, WhatsApp-style ordering, a simulated checkout, orders, delivery and reporting. Sample data and simulated services throughout.</p>
  <div class="cta rise"><span id="herocta" data-magnet-wrap></span></div>
+ <p class="start rise"><b>Evaluators, start here:</b> follow the <a href="app.html?guide=1">guided demo</a> or choose a role under "Demonstration access" below.</p>
  <div class="meta rise"><div>RFQ reference<b>AHZ/ICT/2026/001</b></div><div>Response by<span data-nhl="38" style="display:block;margin-top:8px"></span></div><div class="sc"><span>Scroll</span><i></i></div></div>
 </div></header>
+
+<section class="proto" id="status"><div class="wrap">
+<div class="statusbox" role="note" aria-label="Prototype status"><b>PROTOTYPE STATUS</b><p>This interactive prototype demonstrates selected workflows and proposed capabilities of the AutoHubZA Township Enterprise Digital Ecosystem. Certain functions use simulated data and services. Production integrations, backend infrastructure and security controls will be implemented during the contracted development programme.</p></div>
+</div></section>
+
+<section class="sec" id="access" style="padding:70px 0 20px"><div class="wrap">
+<div class="lbl"><b>00</b>Demonstration access</div>
+<h2 class="big" data-reveal style="max-width:900px">Choose a role. Explore what each can do.</h2>
+<p class="lead rise" style="margin-top:18px">These are demonstration roles, not user accounts, and switching role is not authentication. All records are fictional. Please do not enter real names, phone numbers, ID numbers or bank details.</p>
+<div class="roles rise" id="roles"></div>
+<div class="row" style="margin-top:26px" id="guidecta"></div>
+</div></section>
 
 <section class="brief"><div class="wrap">
 <div class="lbl"><b>01</b>The brief</div>
@@ -40,7 +53,7 @@
 
 <div class="ticker" aria-hidden="true"><ul id="tk"></ul></div>
 
-<section id="modules" style="padding-top:110px"><div class="wrap"><div class="lbl"><b>02</b>Working modules</div>
+<section id="modules" style="padding-top:110px"><div class="wrap"><div class="lbl"><b>02</b>Prototype modules</div>
 <h2 class="big" data-reveal style="max-width:900px">Scroll through the platform. Then open it.</h2></div>
 <div class="show" id="show"><div class="wrap show-in">
 <ol id="sl"></ol>
@@ -48,17 +61,19 @@
 
 <section class="sec light" id="coverage"><div class="wrap">
 <div class="lbl"><b>03</b>RFQ coverage</div>
-<h2 class="big" data-reveal style="max-width:900px;color:var(--ink-1)">Every module in section 3, with its phase and status.</h2>
-<p class="lead rise" style="margin-top:20px">Mirrors the response matrix in section 16. Working means interactive here, on sample data and a simulated gateway. Everything else is in the technical proposal.</p>
+<h2 class="big" data-reveal style="max-width:900px;color:var(--ink-1)">All 20 modules, and what this prototype shows of each.</h2>
+<p class="lead rise" style="margin-top:20px">This describes the evidence in this prototype. It does not reduce NHL Group's proposed scope: we propose delivery of the complete 20-module ecosystem, subject to the final agreed scope, phases, dependencies and contract.</p>
 <div class="rows" id="cov"></div>
-<div class="legend"><span class="st ok"><i></i>Working in this prototype</span><span class="st"><i></i>In proposal</span></div>
+<div class="legend"><span class="cl"><span class="meter"><i class="f"></i><i class="f"></i><i class="f"></i></span>Substantially demonstrated</span><span class="cl"><span class="meter"><i class="f"></i><i class="f"></i><i></i></span>Partially demonstrated</span><span class="cl"><span class="meter"><i></i><i></i><i></i></span>Proposed development</span></div>
 </div></section>
 
 <section class="sec" id="arch"><div class="wrap">
-<div class="lbl"><b>04</b>Architecture</div>
-<h2 class="big" data-reveal style="max-width:900px">API-first and multi-tenant. Modular by design.</h2>
-<p class="lead rise" style="margin-top:20px">This prototype runs in your browser so it opens with no setup. In production the same flows run on this architecture (RFQ section 5).</p>
+<div class="lbl"><b>04</b>Proposed production architecture</div>
+<h2 class="big" data-reveal style="max-width:900px">How this prototype would grow into the platform.</h2>
+<p class="lead rise" style="margin-top:20px">This prototype runs entirely in your browser. The diagram and table below are our proposal for the production platform (RFQ section 5). Nothing shown here is connected to this prototype.</p>
 <div class="arch rise" id="archbox"></div>
+<div class="tbl rise" style="margin-top:26px"><table><caption class="sr">Proposed production components and status</caption><thead><tr><th>Component</th><th>Proposed production role</th><th>Status</th></tr></thead><tbody id="prod"></tbody></table></div>
+<p class="muted rise" style="margin-top:14px">Labels such as "proposed", "subject to API access", "subject to licensing" and "subject to client approval" apply. No provider accounts, keys or credentials exist in this prototype.</p>
 </div></section>
 
 <section class="sec" style="border-top:1px solid var(--ink-5)"><div class="wrap quote">
@@ -127,16 +142,43 @@ window.showSet=i=>{i=Math.max(0,Math.min(MOD.length-1,i));if(i===cur)return;cur=
 showSet(0);
 $$('#sl li').forEach(l=>l.onclick=e=>{if(e.target.closest('a'))return;const i=+l.dataset.i;if(innerWidth<=900)return showSet(i);const s=$('#show'),y=s.offsetTop+(i+.5)/MOD.length*(s.offsetHeight-innerHeight)+1;window.LENIS?LENIS.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})});
 /* coverage */
-const M=[['3.1','Enterprise onboarding','2 MVP',1],['3.2','Incubation and mentorship','3',0],['3.3','Buying consortium','4',0],['3.4','Multi-vendor commerce','2 MVP',1],['3.5','Website builder','3',0],['3.6','Learning management','3',0],['3.7','Market access and tenders','4',0],['3.8','Vendor management','2 MVP',1],['3.9','Inventory and warehouses','4',0],['3.10','Last-mile delivery','4',1],['3.11','Funding access','3',0],['3.12','Human resources','3',0],['3.13','CRM','2 MVP',1],['3.14','WhatsApp Business','4',1],['3.15','Digital marketing','4',0],['3.16','Order management','2 MVP',1],['3.17','Finance and transactions','2 MVP',1],['3.18','Compliance and formalisation','3',1],['3.19','Shared facilities and assets','4',0],['3.20','Business intelligence and AI','2 to 5',1],['4','Roles and permissions','2 MVP',1]];
-const NOTE={'3.8':'catalogue and collection points','3.10':'GPS request, dispatch, driver app, tracking, proof of delivery','3.13':'tickets and delivery history','3.14':'simulated channel; delivery events prepared','3.16':'orders linked to deliveries','3.17':'simulated gateway; delivery fees','4':'four role views','3.18':'checklist and maturity score','3.20':'dashboards; AI in proposal'};
-$('#cov').innerHTML=M.map(m=>`<div class="row2 rise"><span class="r">${m[0]}</span><h4>${m[1]}</h4><span class="ph">Phase ${m[2]}</span><span class="st ${m[3]?'ok':''}"><i></i>${m[3]?'Working'+(NOTE[m[0]]?' / '+NOTE[m[0]]:''):'In proposal'}</span></div>`).join('');
+const SUB='Substantially demonstrated',PAR='Partially demonstrated',PRO='Proposed development';
+const M=[['3.1','Enterprise onboarding',PAR,'Registration and sample enterprise administration; verification integrations and full lifecycle are proposed.'],
+['3.2','Incubation and mentorship',PRO,'Not demonstrated as a complete module in this prototype.'],
+['3.3','Buying consortium',PRO,'Group demand aggregation and procurement workflows remain proposed.'],
+['3.4','Multi-vendor commerce',PAR,'Marketplace, vendor views and cart/order concepts are demonstrated.'],
+['3.5','Website builder',PRO,'No-code template creation and publishing remain proposed.'],
+['3.6','Learning management',PRO,'Full LMS capability is not demonstrated in this prototype.'],
+['3.7','Market access and tenders',PRO,'Tender feeds, eligibility and bid management remain proposed.'],
+['3.8','Vendor management',PAR,'Vendor views and sample records; full supplier lifecycle remains proposed.'],
+['3.9','Inventory and warehouses',PAR,'Sample product/stock concepts; warehouse operations remain proposed.'],
+['3.10','Last-mile delivery',SUB,'Front-end delivery workflow; backend, live tracking and integrations remain required.'],
+['3.11','Funding access',PRO,'Funding discovery, applications and funder workflows remain proposed.'],
+['3.12','Human resources',PRO,'HR lifecycle and payroll integration remain proposed.'],
+['3.13','CRM',PAR,'Selected customer/order interactions; full CRM pipeline and tenant data model remain proposed.'],
+['3.14','WhatsApp Business',PAR,'WhatsApp-style interaction is simulated; official Business Platform integration remains required.'],
+['3.15','Digital marketing',PRO,'Campaign, segmentation and conversion management remain proposed.'],
+['3.16','Order management',PAR,'Sample order lifecycle; full fulfilment, split orders and reconciliation remain proposed.'],
+['3.17','Finance and transactions',PAR,'Sample calculations and simulated checkout; gateway, settlement and reconciliation remain required.'],
+['3.18','Compliance and formalisation',PAR,'Some onboarding information; verification and compliance lifecycle remain proposed.'],
+['3.19','Shared facilities and assets',PRO,'Booking, asset allocation and utilisation workflows remain proposed.'],
+['3.20','Business intelligence and AI',PAR,'Sample dashboard/KPIs; production analytics and AI capabilities remain proposed.']];
+const LV={[SUB]:3,[PAR]:2,[PRO]:0};
+$('#cov').innerHTML=M.map(m=>`<div class="row2 rise"><span class="r">${m[0]}</span><div><h4>${m[1]}</h4><span class="nt">${m[3]}</span></div><span class="cl"><span class="meter" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<LV[m[2]]?'f':''}"></i>`).join('')}</span>${m[2]}</span></div>`).join('');
+/* proposed production architecture table (all labelled, nothing connected) */
+const PROD=[['PostgreSQL','Central relational database for enterprises, users, vendors, orders, deliveries, finance and audit records.','Proposed'],['Secure API / application services','Server-side business rules, validation, authorisation and integration endpoints.','Proposed'],['Authentication and access control','Verified user accounts, MFA, role permissions and tenant isolation.','Proposed'],['Private object storage','Secure storage for documents, delivery photos and signatures.','Proposed'],['Payment gateway (e.g. Paystack)','Hosted checkout, payment verification, webhooks and settlement-related workflows, subject to provider capabilities.','Proposed integration'],['Official WhatsApp Business Platform','Approved messaging, order updates, support and consent-based communication.','Proposed integration'],['Maps / routing / GPS provider','Address search, routing, ETA and authorised location services; provider and terms to be confirmed.','Proposed integration'],['SMS / email provider','Transactional notifications and alerts.','Proposed integration'],['Zoho / ERP / WMS systems','CRM, accounting, inventory and operational data exchange where APIs and permissions are available.','Subject to discovery']];
+$('#prod').innerHTML=PROD.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td><span class="tag warn">${p[2]}</span></td></tr>`).join('');
+/* demonstration access */
+const RL=[['admin','Platform administrator','Dashboard, onboarding approvals, orders, finance and the delivery dispatch board. Assign drivers and review sample KPIs.','overview'],['vendor','Vendor','Your catalogue, orders and settlements, and the deliveries collected from your collection point.','orders'],['customer','Customer','Browse the marketplace, order on the WhatsApp-style assistant, pay on the simulated checkout, request and track a delivery.','market'],['driver','Driver','Accept or decline assignments, update delivery stages, share location with consent and capture proof of delivery (synthetic data).','delivery']];
+$('#roles').innerHTML=RL.map(r=>`<a class="rolec" href="app.html?role=${r[0]}#${r[3]}"><small>Demonstration role</small><h3>${r[1]}</h3><p>${r[2]}</p><span class="go">Enter as ${r[0]==='admin'?'administrator':r[1].toLowerCase()} ${ic('arrow')}</span></a>`).join('');
+$('#guidecta').innerHTML=arrowBtn('Start the guided demo','btn--y','href="app.html?guide=1" data-magnet')+' <span class="muted" style="align-self:center">Nine steps from placing an order to confirming delivery.</span>';
 /* architecture */
 const box=(x,y,w,h,t,s)=>`<g class="nd"><rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text class="t" x="${x+16}" y="${y+(s?h/2-3:h/2+5)}">${t}</text>${s?`<text class="s" x="${x+16}" y="${y+h/2+15}">${s}</text>`:''}</g>`;
-const ch=['Web and PWA','WhatsApp Business','Android and iOS','Vendor and driver apps'],sv=['Onboarding','Commerce','Orders','Finance','CRM and messaging','Inventory, delivery','Learning, funding','Reporting and BI'],dt=[['Tenant-isolated database','Encrypted at rest'],['Document store','CIPC, SARS, B-BBEE'],['Queue and webhooks','Async workflows'],['Logs, audit, backups','RTO 4h, RPO 1h']],ex=['Payment gateway','WhatsApp Cloud API','Zoho CRM, Books','Couriers, maps, GPS','ID and CIPC checks','SMS, email, e-sign'];
+const ch=['Web and PWA','WhatsApp Business','Android and iOS','Vendor and driver apps'],sv=['Onboarding','Commerce','Orders','Finance','CRM and messaging','Inventory, delivery','Learning, funding','Reporting and BI'],dt=[['Relational database','Proposed: PostgreSQL'],['Private object storage','Proposed: documents, photos'],['Queue and webhooks','Proposed'],['Logs, audit, backups','Proposed; RFQ targets']],ex=['Payment gateway','WhatsApp Business','Zoho CRM, Books','Maps, routing, GPS','ID and CIPC checks','SMS, email, e-sign'];
 $('#archbox').innerHTML=`<svg viewBox="0 0 1100 420" role="img" aria-label="Architecture: channels, API gateway, domain services, data, integrations"><style>.t{font:600 14px 'Bai Jamjuree',sans-serif;fill:#EDEDED}.s{font:400 12px Inter,sans-serif;fill:#A1A1A1}.k{font:600 14px 'Bai Jamjuree',sans-serif;fill:#080808}.l{font:500 11px Geist,sans-serif;fill:#A1A1A1;letter-spacing:.14em}</style>
-<text class="l" x="20" y="22">CHANNELS</text><text class="l" x="470" y="22">DOMAIN SERVICES</text><text class="l" x="880" y="22">DATA AND OPERATIONS</text><text class="l" x="20" y="410">EXTERNAL INTEGRATIONS</text>
+<text class="l" x="20" y="22">CHANNELS</text><text class="l" x="470" y="22">DOMAIN SERVICES</text><text class="l" x="880" y="22">DATA AND OPERATIONS</text><text class="l" x="20" y="410">PROPOSED INTEGRATIONS, NONE CONNECTED IN THIS PROTOTYPE</text>
 ${ch.map((c,i)=>box(20,36+i*64,190,52,c)).join('')}
-<rect x="270" y="120" width="150" height="76" rx="12" fill="#FED004"/><text class="k" x="290" y="152">API gateway</text><text class="k" x="290" y="172" style="font-weight:500;font-size:12px">Auth, SSO, MFA</text>
+<rect x="270" y="120" width="150" height="76" rx="12" fill="#FED004"/><text class="k" x="290" y="152">API gateway</text><text class="k" x="290" y="172" style="font-weight:500;font-size:12px">Proposed: auth, MFA</text>
 ${sv.map((c,i)=>box(470+(i%2)*180,36+Math.floor(i/2)*54,170,44,c)).join('')}
 ${dt.map((c,i)=>box(880,36+i*64,200,52,c[0],c[1])).join('')}
 ${ex.map((c,i)=>box(20+i*162,338,150,48,c)).join('')}
