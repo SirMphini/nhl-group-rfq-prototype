@@ -49,7 +49,8 @@ async function route(a,b){const k=[a.lat,a.lng,b.lat,b.lng].map(x=>(+x).toFixed(
   const j=await r.json(),rt=j.routes[0];return RC[k]={km:rt.distance/1000,min:rt.duration/60,geo:rt.geometry.coordinates.map(([x,y])=>[y,x])}}catch(e){return null}}
 let lastNom=0;
 async function nom(url){await new Promise(r=>setTimeout(r,Math.max(0,1100-(Date.now()-lastNom))));lastNom=Date.now();const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('geocoder');return r.json()}
-async function geocode(q){const tries=[...new Set([q,q.replace(/,/g,' ').replace(/\s+/g,' ').trim(),q.split(',').slice(-2).join(' ').trim()])].filter(t=>t.length>=4);
+async function geocode(q){const flat=q.replace(/,/g,' ').replace(/\s+/g,' ').trim(),noNum=flat.replace(/\bunit\s*\w+\b/ig,'').replace(/^\s*\d+[a-z]?\s+/i,'').replace(/\s+/g,' ').trim();
+ const tries=[...new Set([q,flat,noNum,q.split(',').slice(-2).join(' ').trim()])].filter(t=>t.length>=4);
  for(const t of tries){const j=await nom(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=za&q=${encodeURIComponent(t)}`);if(j[0])return{lat:+j[0].lat,lng:+j[0].lon,addr:j[0].display_name}}return null}
 const revgeo=p=>nom(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${p.lat}&lon=${p.lng}`).then(j=>j.display_name||null).catch(()=>null);
 const getPos=()=>new Promise((res,rej)=>{if(!navigator.geolocation)return rej({code:0});navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy)}),e=>rej(e),{enableHighAccuracy:true,timeout:12000,maximumAge:0})});
@@ -177,6 +178,9 @@ function dvRequest(){const adm=DB.role==='admin',el=eligible(),pre=DV.preset;DV.
  $('#rt').onchange=()=>{$('#rsw').style.display=$('#rt').value==='scheduled'?'':'none';preview()};
  $('#ro').onchange=()=>{const v=$('#ro').value;if(!v)return;const [oid,vid]=v.split('|'),vv=vend(vid);setPt('pickup',{lat:vv.lat,lng:vv.lng},vv.addr)};
  $('#pf').onclick=()=>findAddr('pickup');$('#df').onclick=()=>findAddr('dest');
+ [['pa','pickup'],['da','dest']].forEach(([id,k])=>{const i=$('#'+id);
+  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();findAddr(k)}};
+  i.onblur=()=>{const v=i.value.trim();if(v.length>=5&&v!==i.dataset.last&&!DV.q[k])findAddr(k,true)}});
  $('#gps').onclick=async()=>{const k=tg(),msg=$('#rgeo');msg.className='muted';msg.textContent='Waiting for location permission...';
   try{const p=await getPos();setPt(k,p,'Current location (device GPS)',true);msg.className='okmsg';msg.textContent=`Location captured (accuracy about ${p.acc} m). Adjust the pin if needed.`;const a=await revgeo(p);if(a)$('#'+(k==='pickup'?'pa':'da')).value=a}catch(e){msg.className='err';msg.textContent=geoErr(e)}};
  $('#rf').onsubmit=e=>{e.preventDefault();submitReq()};
@@ -187,10 +191,16 @@ function setPt(k,p,addr,reverse){const q=DV.q;q[k]={lat:+p.lat.toFixed(6),lng:+p
    mk.on('dragend',async()=>{const ll=mk.getLatLng();q[k]={lat:+ll.lat.toFixed(6),lng:+ll.lng.toFixed(6)};$('#'+(k==='pickup'?'pc':'dc')).textContent=`${q[k].lat.toFixed(5)}, ${q[k].lng.toFixed(5)}`;preview();const a=await revgeo(q[k]);if(a&&$('#'+(k==='pickup'?'pa':'da')))$('#'+(k==='pickup'?'pa':'da')).value=a})}
   const pts=['pickup','dest'].filter(z=>q[z]).map(z=>[q[z].lat,q[z].lng]);pts.length>1?m.fitBounds(pts,{padding:[40,40],maxZoom:14}):m.setView(pts[0],13)}
  preview()}
-async function findAddr(k){const inp=$('#'+(k==='pickup'?'pa':'da')),msg=$('#rgeo'),v=inp.value.trim();msg.className='muted';
- if(v.length<5){msg.className='err';msg.textContent='Enter a fuller address first (street, suburb and city), then press Find on map.';return}
- msg.textContent='Searching for the address...';try{const r=await geocode(v);if(!r){msg.className='err';msg.textContent='Address not found. Check the spelling, add the suburb and city, or drop a pin on the map.';return}
-  setPt(k,r,r.addr);msg.className='okmsg';msg.textContent='Address found. Drag the pin if it is not exactly right.'}catch(e){msg.className='err';msg.textContent='The address search service is unavailable. Drop a pin on the map instead.'}}
+async function findAddr(k,auto){const inp=$('#'+(k==='pickup'?'pa':'da')),msg=$('#rgeo');if(!inp||!msg)return false;const v=inp.value.trim();msg.className='muted';
+ if(v.length<5){if(!auto){msg.className='err';msg.textContent='Enter the street, suburb and city first, then press Find on map.'}return false}
+ inp.dataset.last=v;msg.textContent='Searching for "'+v+'"...';
+ try{const r=await geocode(v);if(!r){noAddr(k,v);return false}
+  setPt(k,r);msg.className='okmsg';msg.textContent='Found: '+r.addr+'. Drag the pin if it is not exactly right. Your typed address is kept.';return true}
+ catch(e){noAddr(k,v,true);return false}}
+function noAddr(k,v,svc){const msg=$('#rgeo');if(!msg)return;msg.className='err';
+ msg.textContent=(svc?'The address search service is unavailable. ':`We could not find "${v}" automatically (township and new addresses are often missing from map data, or check the spelling). `)+'Click the map where it is to drop a pin. The address you typed is kept.';
+ const r=$$('[name=tg]').find(x=>x.value===k);if(r)r.checked=true;const o=DV.q[k==='pickup'?'dest':'pickup'];if(o&&DV.q.map)DV.q.map.setView([o.lat,o.lng],12);
+ const mp=$('#rmap');if(mp)mp.scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'})}
 let pvT=null;
 function preview(){clearTimeout(pvT);pvT=setTimeout(async()=>{const q=DV.q,box=$('#rinfo');if(!box)return;if(!q.pickup||!q.dest){box.innerHTML='';return}
  const type=$('#rt').value,est=hav(q.pickup,q.dest)*1.3;box.innerHTML='<p class="muted" style="margin-top:12px">Calculating route...</p>';
@@ -199,9 +209,13 @@ function preview(){clearTimeout(pvT);pvT=setTimeout(async()=>{const q=DV.q,box=$
  q.km=km;q.fee=fee;q.src=rt?'route':'estimate';
  box.innerHTML=`<div class="fee"><div><small>Distance</small><b>${km.toFixed(1)} km</b></div><div><small>Route ETA</small><b>${rt?Math.round(rt.min)+' min':'n/a'}</b></div><div><small>Delivery fee</small><b>${R(fee)}</b></div></div>
  <p class="muted">${rt?'Distance and ETA from a public routing service (OSRM demo server). ETA is a driving estimate, not a promise.':'Route service unavailable: distance is a straight-line estimate and ETA is not shown.'} ${feeNote(km)}. ${z?'Service area: '+z+'.':'Outside the primary service areas: fee is an indicative quote.'}</p>`},350)}
-function submitReq(){const q=DV.q,v=id=>$('#'+id)?$('#'+id).value.trim():'',errs=[];
- if(v('pa').length<5||!q.pickup)errs.push('Collection point: enter an address and press Find on map, or drop a pin.');
- if(v('da').length<5||!q.dest)errs.push('Destination: enter an address and press Find on map, or drop a pin (or use your current location).');
+async function submitReq(){const q=DV.q,v=id=>$('#'+id)?$('#'+id).value.trim():'',errs=[];
+ for(const k of ['pickup','dest']){if(!q[k]&&v(k==='pickup'?'pa':'da').length>=5)await findAddr(k,true)}
+ if(!$('#rf'))return;
+ if(!q.pickup)errs.push(v('pa').length<5?'Collection address: enter the street, suburb and city.':`Collection: "${v('pa')}" is not on the map yet. Press Find on map, or choose "Set collection point" and click the map to drop a pin.`);
+ else if(v('pa').length<5)errs.push('Collection address: type a short description of the address (at least 5 characters).');
+ if(!q.dest)errs.push(v('da').length<5?'Delivery address: enter the street, suburb and city, or use your current location.':`Delivery: "${v('da')}" is not on the map yet. Press Find on map, or choose "Set destination" and click the map to drop a pin.`);
+ else if(v('da').length<5)errs.push('Delivery address: type a short description of the address (at least 5 characters).');
  if(v('rn').length<2)errs.push('Recipient name is required.');
  const ph=v('rp').replace(/[\s-]/g,'');if(!/^(\+27|0)[1-9]\d{8}$/.test(ph))errs.push('Enter a valid South African contact number, for example 082 555 0100.');
  if($('#rt').value==='scheduled'&&(!v('rs')||new Date(v('rs')).getTime()<Date.now()))errs.push('Choose a future date and time for a scheduled delivery.');
