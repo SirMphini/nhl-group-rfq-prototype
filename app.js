@@ -10,8 +10,9 @@ let tab=(location.hash||'#overview').slice(1),cart=JSON.parse(sessionStorage.get
 const V=$('#view');
 const comm=()=>DB.comm??COMM;
 const allowed=t=>TABS.find(x=>x[0]===t)?.[3].includes(DB.role);
-const vOrders=()=>DB.role==='vendor'?DB.orders.filter(o=>o.lines.some(l=>l.vid===DB.vendor)):DB.role==='customer'?DB.orders.filter(o=>!o.seed):DB.orders;
-const olines=o=>DB.role==='vendor'?o.lines.filter(l=>l.vid===DB.vendor):o.lines;
+const isPurchase=o=>DB.role==='vendor'&&o.buyerVid===DB.vendor;
+const vOrders=()=>DB.role==='vendor'?DB.orders.filter(o=>o.lines.some(l=>l.vid===DB.vendor)||o.buyerVid===DB.vendor):DB.role==='customer'?DB.orders.filter(o=>o.cust==='You (demo)'):DB.orders;
+const olines=o=>DB.role==='vendor'&&!isPurchase(o)?o.lines.filter(l=>l.vid===DB.vendor):o.lines;
 const oTot=o=>olines(o).reduce((s,l)=>s+l.qty*l.price,0);
 const bars=(rows,max)=>`<div class="bars">${rows.map(([k,v])=>`<div><span>${esc(k)}</span><span class="b"><i style="width:${max?v/max*100:0}%"></i></span><b>${v}</b></div>`).join('')}</div>`;
 
@@ -23,7 +24,7 @@ function shell(){
  let vs=$('#vsel');if(DB.role==='vendor'){if(!vs){vs=document.createElement('select');vs.id='vsel';vs.style.width='auto';vs.setAttribute('aria-label','Vendor');$('#role').parentNode.prepend(vs);vs.onchange=()=>{DB.vendor=vs.value;save(true);render()}}
   vs.innerHTML=VENDORS.map(v=>`<option value="${v.id}" ${v.id===DB.vendor?'selected':''}>${esc(v.name)}</option>`).join('')}else if(vs)vs.remove();
  $('#title').textContent=TITLES[tab];$('#cartn').textContent=`Cart (${cart.reduce((s,c)=>s+c.qty,0)})`;
- $('#cartbtn').style.display=['vendor','driver'].includes(DB.role)?'none':'';
+ $('#cartbtn').style.display=DB.role==='driver'?'none':'';drawCartBar();
 }
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const r=e.target.closest('[data-role]');if(r){DB.role=r.dataset.role;save(true);go(tab)}});
 function render(){shell();if(tab!=='delivery')dvStopAll();({overview:vOverview,onboarding:vOnboarding,market:vMarket,whatsapp:vWhatsApp,orders:vOrdersView,finance:vFinance,delivery:vDelivery,incubation:vInc,consortium:vCons,website:vWeb,learning:vLms,tenders:vTen,inventory:vInv,funding:vFund,hr:vHr,marketing:vMkt,facilities:vFac})[tab]();initFx(V);drawCart();countKpis()}
@@ -90,34 +91,43 @@ async function runOnboard(){
 /* ---------- marketplace + cart ---------- */
 const saveCart=()=>{sessionStorage.setItem('ahz_cart',JSON.stringify(cart));shell();drawCart()};
 function vMarket(){
- const cats=['All',...new Set(PRODUCTS.map(p=>p.cat))],vendor=DB.role==='vendor',list=PRODUCTS.filter(p=>(cat==='All'||p.cat===cat)&&(!vendor||p.v===DB.vendor));
- V.innerHTML=`${vendor?`<p class="muted" style="margin-bottom:14px">Showing your catalogue. Bulk upload, pricing tiers and stock sync follow the vendor management module.</p>`:''}
+ const cats=['All',...new Set(PRODUCTS.map(p=>p.cat))],vendor=DB.role==='vendor',mine=vendor&&mview==='mine',list=PRODUCTS.filter(p=>(cat==='All'||p.cat===cat)&&(!vendor||(mine?p.v===DB.vendor:p.v!==DB.vendor)));
+ V.innerHTML=`${vendor?`<div class="row" style="margin-bottom:12px"><div class="role" role="group" aria-label="Marketplace view"><button type="button" class="${mine?'':'on'}" data-mv2="buy" aria-pressed="${!mine}">Buy from other vendors</button><button type="button" class="${mine?'on':''}" data-mv2="mine" aria-pressed="${mine}">My listings</button></div></div><p class="muted" style="margin-bottom:14px">${mine?'Your catalogue as customers see it. Bulk upload, pricing tiers and stock sync follow the vendor management module.':'Business-to-business buying: stock up from other vendors on the platform. Your purchases appear in Orders.'}</p>`:''}
  <div class="row" style="margin-bottom:18px">${cats.map(c=>`<button class="btn btn--s ${c===cat?'btn--y':'btn--k'}" data-cat="${c}"><span class="btn__label">${c}</span></button>`).join('')}</div>
- <div class="prods">${list.map(p=>`<div class="prod rise"><div class="ph">${ic(p.cat==='Services'?'users':'box')}</div><b>${p.n}</b><small>${esc(vend(p.v).name)}<br>${vend(p.v).prov}, ${vend(p.v).type}</small><span class="pr">${R(p.p)}</span>${vendor?'<span class="tag">Your listing</span>':`<button class="btn btn--y btn--s" data-add="${p.id}"><span class="btn__label">Add to cart</span></button>`}</div>`).join('')}</div>`;
- V.onclick=e=>{const c=e.target.closest('[data-cat]'),a=e.target.closest('[data-add]');if(c){cat=c.dataset.cat;vMarket();initFx(V)}if(a){const x=cart.find(i=>i.pid===a.dataset.add);x?x.qty++:cart.push({pid:a.dataset.add,qty:1});saveCart();toast('Added to cart')}}}
+ <div class="prods">${list.map(p=>`<div class="prod rise"><div class="ph">${ic(p.cat==='Services'?'users':'box')}</div><b>${p.n}</b><small>${esc(vend(p.v).name)}<br>${vend(p.v).prov}, ${vend(p.v).type}</small><span class="pr">${R(p.p)}</span>${mine?'<span class="tag">Your listing</span>':`<button class="btn btn--y btn--s" data-add="${p.id}"><span class="btn__label">Add to cart</span></button>`}</div>`).join('')}</div>`;
+ V.onclick=e=>{const m2=e.target.closest('[data-mv2]');if(m2){mview=m2.dataset.mv2;vMarket();initFx(V);return}const c=e.target.closest('[data-cat]'),a=e.target.closest('[data-add]');if(c){cat=c.dataset.cat;vMarket();initFx(V)}if(a){const x=cart.find(i=>i.pid===a.dataset.add);x?x.qty++:cart.push({pid:a.dataset.add,qty:1});saveCart();toast('Added to cart. Checkout is at the bottom of the screen.')}}}
+let mview='buy';
+function doCheckout(){if(!cart.length)return;const vendor=DB.role==='vendor',o=createOrder('Web',cart,vendor?'Vendor purchase: '+vend(DB.vendor).name:'You (demo)');if(vendor){o.buyerVid=DB.vendor;save(true)}cart=[];saveCart();location.href='checkout.html?order='+o.id}
+function drawCartBar(){let b=$('#cartbar');if(!b){b=document.createElement('div');b.id='cartbar';b.className='cartbar';b.setAttribute('role','region');b.setAttribute('aria-label','Cart summary');document.body.appendChild(b)}
+ const n=cart.reduce((s,c)=>s+c.qty,0);document.body.classList.toggle('hascart',!!n&&DB.role!=='driver');if(!n||DB.role==='driver'){b.classList.remove('on');b.innerHTML='';return}const t=cart.reduce((s,c)=>s+c.qty*prod(c.pid).p,0);
+ b.innerHTML=`<span><b>${n} item${n>1?'s':''}</b> in your cart / ${R(t)} incl. VAT</span><span class="row"><button type="button" class="btn btn--k btn--s" id="cbv"><span class="btn__label">View cart</span></button><button type="button" class="btn btn--y btn--s" id="cbc"><span class="btn__label">Checkout ${R(t)}</span></button></span>`;b.classList.add('on');
+ $('#cbv').onclick=()=>$('#cart').classList.add('open');$('#cbc').onclick=doCheckout}
 function drawCart(){const el=$('#cart');if(!el)return;const tot=cart.reduce((s,c)=>s+c.qty*prod(c.pid).p,0),by={};cart.forEach(c=>{const v=prod(c.pid).v;by[v]=(by[v]||0)+c.qty*prod(c.pid).p});
  el.innerHTML=`<div class="row" style="justify-content:space-between"><h4 class="disp" style="font-size:20px">YOUR CART</h4><button class="btn btn--k btn--s" id="cx" aria-label="Close cart">${ic('x')}</button></div>
  ${cart.length?cart.map(c=>`<div style="padding:12px 0;border-bottom:1px solid var(--ink-5)"><b>${prod(c.pid).n}</b><div class="muted">${R(prod(c.pid).p)} each</div><div class="row" style="margin-top:6px"><button class="btn btn--k btn--s" data-q="${c.pid}:-1">-</button><b>${c.qty}</b><button class="btn btn--k btn--s" data-q="${c.pid}:1">+</button></div></div>`).join(''):'<p class="muted" style="margin-top:20px">Your cart is empty.</p>'}
  ${cart.length?`<div class="panel" style="margin-top:16px;background:var(--ink-3)"><h4>Order split by vendor</h4>${Object.entries(by).map(([v,s])=>`<div class="row" style="justify-content:space-between"><span class="muted">${esc(vend(v).name)}</span><b>${R(s)}</b></div>`).join('')}<hr style="border:0;border-top:1px solid var(--ink-5);margin:10px 0"><div class="row" style="justify-content:space-between"><span>Total incl. VAT</span><b>${R(tot)}</b></div><p class="muted">VAT included: ${R(tot*VAT/(1+VAT))}. One payment, settled to each vendor separately.</p></div>${arrowBtn('Checkout','btn--y','id="co"','button')}`:''}`;
  $('#cx').onclick=()=>el.classList.remove('open');
  el.onclick=e=>{const q=e.target.closest('[data-q]');if(q){const[id,d]=q.dataset.q.split(':'),x=cart.find(i=>i.pid===id);x.qty+=+d;if(x.qty<1)cart=cart.filter(i=>i!==x);saveCart()}}
- const co=$('#co');if(co)co.onclick=()=>{const o=createOrder('Web',cart,'You (demo)');cart=[];saveCart();location.href='checkout.html?order='+o.id};initFx(el)}
+ const co=$('#co');if(co)co.onclick=doCheckout;initFx(el)}
 $('#cartbtn').onclick=()=>$('#cart').classList.toggle('open');
 
 /* ---------- orders ---------- */
+let FOCUS=null;
 function vOrdersView(){
+ FOCUS=sessionStorage.getItem('ahz_focus')||FOCUS;sessionStorage.removeItem('ahz_focus');
  const os=vOrders(),adm=DB.role!=='customer';
  V.innerHTML=os.length?os.map(o=>{const by={};olines(o).forEach(l=>(by[l.vid]??=[]).push(l));
-  return`<div class="panel"><div class="row" style="justify-content:space-between"><div><b class="disp" style="font-size:20px">${o.id}</b> <span class="tag">${o.ch}</span> <span class="tag ${o.stage?'ok':'warn'}">${STAGES[o.stage]}</span></div><b>${R(oTot(o))}</b></div>
+  return`<div class="panel ${o.id===FOCUS?'focus':''}" id="ord-${o.id}"><div class="row" style="justify-content:space-between"><div><b class="disp" style="font-size:20px">${o.id}</b> <span class="tag">${o.ch}</span>${DB.role==='vendor'?` <span class="tag">${isPurchase(o)?'Your purchase':'Sale'}</span>`:''}${o.id===FOCUS?' <span class="tag ok">Just paid: tracking</span>':''} <span class="tag ${o.stage?'ok':'warn'}">${STAGES[o.stage]}</span></div><b>${R(oTot(o))}</b></div>
   <div class="stepper" title="${STAGES[o.stage]}">${STAGES.map((s,i)=>`<i class="${i<=o.stage?'on':''}"></i>`).join('')}</div>
   <p class="muted">${STAGES.map((s,i)=>i===o.stage?`<b class="hi">${s}</b>`:s).join(' &rarr; ')}</p>
   <div style="margin:10px 0">${Object.entries(by).map(([v,ls])=>`<div class="muted"><b class="hi">${esc(vend(v).name)}</b>: ${ls.map(l=>`${l.qty} x ${esc(l.name)}`).join(', ')}</div>`).join('')}</div>
   <div class="row">${o.stage===0?`<a class="btn btn--y btn--s" href="checkout.html?order=${o.id}"><span class="btn__label">Pay now</span></a><span class="muted">Awaiting payment on hosted checkout</span>`
-   :adm&&o.stage<5&&!dOfOrder(o.id).length?`<button class="btn btn--y btn--s" data-adv="${o.id}"><span class="btn__label">${o.stage===4?'Capture proof of delivery':'Mark: '+STAGES[o.stage+1]}</span></button>`:''}
+   :adm&&!isPurchase(o)&&o.stage<5&&!dOfOrder(o.id).length?`<button class="btn btn--y btn--s" data-adv="${o.id}"><span class="btn__label">${o.stage===4?'Capture proof of delivery':'Mark: '+STAGES[o.stage+1]}</span></button>`:''}
    ${o.pay?`<span class="muted">Payment ref ${esc(o.pay.ref)}</span>`:''}${o.pod?`<span class="tag ok">Proof of delivery ${o.pod}</span>`:''}</div>
   ${dOfOrder(o.id).length||(o.stage>=1&&o.stage<5&&DB.role!=='vendor')?`<div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--ink-5)"><span class="muted">${ic('truck')} Delivery</span>
    ${dOfOrder(o.id).map(d=>`<button class="btn btn--k btn--s" data-trk="${d.ref}"><span class="btn__label">${d.ref} / ${d.status}</span></button>`).join('')}
    ${o.stage>=1&&o.stage<5&&DB.role!=='vendor'?[...new Set(o.lines.map(l=>l.vid))].filter(v=>!dOfOrder(o.id).some(d=>d.vendorId===v&&!/Cancel|Fail/.test(d.status))).map(v=>`<button class="btn btn--y btn--s" data-req="${o.id}|${v}"><span class="btn__label">Request delivery: ${esc(vend(v).name.split(' ')[0])}</span></button>`).join(''):''}</div>`:''}</div>`}).join(''):'<div class="panel"><p class="muted">No orders yet. Add items in the Marketplace or order through the WhatsApp assistant.</p></div>';
+ if(FOCUS){const f=document.getElementById('ord-'+FOCUS);if(f)setTimeout(()=>f.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'}),120)}
  V.onclick=e=>{const q=e.target.closest('[data-req]');if(q){const[oid,vid]=q.dataset.req.split('|');return dvOpen('request',{order:oid,vid})}
   const t=e.target.closest('[data-trk]');if(t){DV.trk=t.dataset.trk;return dvOpen('track')}
   const b=e.target.closest('[data-adv]');if(!b)return;const o=DB.orders.find(x=>x.id===b.dataset.adv);o.stage++;if(o.stage===5)o.pod='POD-'+Math.random().toString(36).slice(2,7).toUpperCase();save();vOrdersView();initFx(V);toast(`${o.id}: ${STAGES[o.stage]}`)}}

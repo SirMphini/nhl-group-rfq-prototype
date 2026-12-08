@@ -157,7 +157,7 @@ function drawDispatch(keepDetail){const all=dvScope(),list=dvFiltered().sort((a,
   if(pts.length&&!aLayer._fit){MAPS.amap.fitBounds(pts,{padding:[30,30],maxZoom:12});aLayer._fit=1}}}
 
 /* ---------- new delivery request ---------- */
-function eligible(){const out=[],os=DB.role==='customer'?DB.orders.filter(o=>!o.seed):DB.orders;
+function eligible(){const out=[],os=DB.role==='customer'?DB.orders.filter(o=>o.cust==='You (demo)'):DB.orders;
  os.filter(o=>o.stage>=1&&o.stage<5).forEach(o=>[...new Set(o.lines.map(l=>l.vid))].forEach(v=>{if(!DB.deliveries.some(d=>d.orderId===o.id&&d.vendorId===v&&!/Cancel|Fail/.test(d.status)))out.push({o,v})}));return out}
 function dvRequest(){const adm=DB.role==='admin',el=eligible(),pre=DV.preset;DV.preset=null;DV.q={pickup:null,dest:null,tgt:'dest',mk:{}};
  $('#dvc').innerHTML=`<div class="dgrid"><form id="rf" novalidate><p class="muted" style="margin-bottom:12px">Use fictional demonstration details only. Please do not enter real names, phone numbers or addresses of real people. Everything you enter, including coordinates from "Use my current location", is stored in this browser only.</p>

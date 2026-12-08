@@ -1,6 +1,6 @@
 /* Light theme for the console and checkout (html.light). Remaps the shared colour variables and
    overrides the few hard-coded dark values. Yellow stays the only accent; yellow used as TEXT becomes dark gold for contrast. */
-.lg-l{display:none}html.light .lg-l{display:block}html.light .lg-d{display:none}
+img.lg-l{display:none!important}html.light img.lg-l{display:block!important}html.light img.lg-d{display:none!important}
 html.light{--ink-0:#FFFFFF;--ink-1:#F6F6F3;--ink-2:#FFFFFF;--ink-3:#FFFFFF;--ink-4:#F1F1EE;--ink-5:#E0E0DB;--ink-6:#CACAC4;
  --grey-1:#5C5C5C;--grey-2:#5C5C5C;--paper-1:#1A1A1A;--paper-0:#080808;--glass-05:#0000000A;--glass-07:#0000000F;--ok:#15803D;--bad:#B91C1C;--gold:#7A5F00}
 html.light body{background:var(--ink-1);color:#1A1A1A}

@@ -37,3 +37,8 @@ fieldset.qz{border:1px solid var(--ink-5);border-radius:10px;padding:12px 14px;m
 .mh{font:500 11px Geist;letter-spacing:.16em;text-transform:uppercase;color:var(--grey-2);margin-bottom:10px}
 .plist{padding-left:18px;margin:0 0 6px;font-size:14px}.plist li{margin:4px 0}
 .mbox h4{margin-top:18px}
+.cartbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:85;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;width:min(720px,calc(100% - 24px));background:var(--ink-2);border:1px solid var(--accent);border-radius:14px;padding:12px 14px 12px 18px;box-shadow:0 20px 50px -20px #000c;transition:transform .5s var(--ease-out);font-size:14px}
+.cartbar.on{transform:translate(-50%,0)}.cartbar b{font-weight:600}
+@media(max-width:600px){.cartbar{bottom:10px}.cartbar .row{width:100%}.cartbar .btn{flex:1;justify-content:center}}
+.panel.focus{border:1px solid var(--accent);border-radius:12px;padding:20px;background:#FED00410}
+body.hascart .toast{bottom:100px}@media(max-width:600px){body.hascart .toast{bottom:150px}}

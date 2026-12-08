@@ -1,5 +1,12 @@
 # Change log
 
+## Checkout and order tracking from the marketplace
+- Sticky cart bar appears as soon as the cart has items (item count, total, View cart, Checkout).
+- Vendors can buy from other vendors ("Buy from other vendors" / "My listings"); their purchases show in Orders tagged "Your purchase", separate from "Sale" orders, and buyers cannot advance their own purchases.
+- After simulated payment, "Track this order" opens Orders with that order highlighted and scrolled into view.
+- Customer views now show only the customer's own orders.
+- Fix: in dark mode both logo variants were showing side by side (sidebar, NHL logos on the landing page); now exactly one variant shows per theme.
+
 ## Landing: About is now about AutoHubZA; NHL Group shown as the developer
 - About AutoHubZA (mission, who it connects, industries, footprint; from the RFQ), What the platform offers (four pillars linking into the demo modules), Our goals (each RFQ objective and how the platform measures it), Contact AutoHubZA (demonstration enquiry form: validates, sends and stores nothing; official contact details to be confirmed with AutoHubZA).
 - NHL Group moved to a compact "Built by NHL Group" developer section with its products and developer contact details. The NHL services section was removed.
