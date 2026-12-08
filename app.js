@@ -223,8 +223,8 @@ function confirmReset(){modal(`<h3 id="gtitle">Reset demo data?</h3><p class="mu
 function renderStart(){const b=$('#startbar');if(!b)return;if(sessionStorage.getItem('ahz_start')){b.innerHTML='';return}
  b.innerHTML=`<div class="startbar"><span><b>Start here.</b> Open the demo guide for a nine-step order-to-delivery journey, or switch role at the top right. Roles are demonstrations, not logins. All data is fictional.</span><span class="row"><button type="button" class="btn btn--y btn--s" id="sg"><span class="btn__label">Open demo guide</span></button><button type="button" class="btn btn--k btn--s" id="sd"><span class="btn__label">Dismiss</span></button></span></div>`;
  $('#sg').onclick=openGuide;$('#sd').onclick=()=>{sessionStorage.setItem('ahz_start','1');renderStart()}}
-function setTheme(t){document.documentElement.classList.toggle('light',t==='light');try{localStorage.setItem('ahz_theme',t)}catch(e){}const b=$('#themebtn');if(b){b.setAttribute('aria-pressed',t==='light');$('#themelbl').textContent=t==='light'?'Dark mode':'Light mode'}}
-$('#themebtn').onclick=()=>setTheme(document.documentElement.classList.contains('light')?'dark':'light');setTheme(document.documentElement.classList.contains('light')?'light':'dark');
+function setTheme(t,save){document.documentElement.classList.toggle('light',t==='light');if(save)try{localStorage.setItem('ahz_theme_choice',t)}catch(e){}const b=$('#themebtn');if(b){b.setAttribute('aria-pressed',t==='light');$('#themelbl').textContent=t==='light'?'Dark mode':'Light mode'}}
+$('#themebtn').onclick=()=>setTheme(document.documentElement.classList.contains('light')?'dark':'light',true);setTheme(document.documentElement.classList.contains('light')?'light':'dark');
 $('#guidebtn').onclick=openGuide;$('#resetbtn').onclick=confirmReset;
 $('#guide').addEventListener('click',e=>{if(e.target.id==='guide')closeModal()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#guide').classList.contains('on'))closeModal()});

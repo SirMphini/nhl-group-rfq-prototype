@@ -1,5 +1,9 @@
 # Change log
 
+## Phone readability
+- Console opens in light mode by default on phones and tablets (900 px and below); desktop default stays dark. Only an explicit Light/Dark choice is saved (`ahz_theme_choice`).
+- Phone layout: KPI figures in a tidy two-column grid; compact, scrollable role switch and smaller top-bar buttons.
+
 ## Checkout and order tracking from the marketplace
 - Sticky cart bar appears as soon as the cart has items (item count, total, View cart, Checkout).
 - Vendors can buy from other vendors ("Buy from other vendors" / "My listings"); their purchases show in Orders tagged "Your purchase", separate from "Sale" orders, and buyers cannot advance their own purchases.
