@@ -1,5 +1,10 @@
 # Change log
 
+## About NHL Group, services, work and contact (landing page)
+- New sections: About NHL Group (white), What we do (black), Our work (grey), Contact (inside the closing section). Navigation gains About and Contact; footer gains a Contact column and the registration number.
+- Content taken from nhlgroup.co.za (company description, Reg. No. 2024/417820/07, three service areas, five listed products and builds, public phone, email and WhatsApp). Nothing invented: no founding year, team names or address, because the company site does not state them.
+- Replaces the short "Delivered before" note; the Tiyani Mabunda Foundation build is now a case card.
+
 ## Backgrounds and light theme
 - Landing: Prototype Status and Demonstration access moved into a light grey section; proposed architecture table on an off-white card; RFQ coverage stays white; hero, closing section and footer stay black.
 - Console: Light mode / Dark mode switch (top bar), default dark, remembered in this browser (`ahz_theme`, cleared by Reset). Light theme remaps colour variables; yellow text becomes dark gold for contrast; maps lose the dark filter; the WhatsApp phone stays dark.
