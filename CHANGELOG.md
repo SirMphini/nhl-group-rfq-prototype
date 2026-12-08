@@ -1,5 +1,13 @@
 # Change log
 
+## Backgrounds and light theme
+- Landing: Prototype Status and Demonstration access moved into a light grey section; proposed architecture table on an off-white card; RFQ coverage stays white; hero, closing section and footer stay black.
+- Console: Light mode / Dark mode switch (top bar), default dark, remembered in this browser (`ahz_theme`, cleared by Reset). Light theme remaps colour variables; yellow text becomes dark gold for contrast; maps lose the dark filter; the WhatsApp phone stays dark.
+- Checkout: white card on a grey page.
+- New dark-text logo variants (`assets/logo-dark.png`, `assets/nhl-logo-dark.png`) used automatically on light backgrounds.
+- Fix: the proof-of-delivery signature pad drew white strokes that were invisible when shown on white; it now uses dark ink on a white pad.
+- Files: `theme.css` (new), `app.html`, `app.js`, `checkout.html`, `index.html`, `site.css`, `styles.css`, `shared.js`, `delivery.js`, `delivery.css`, assets.
+
 ## Missing modules build (RFQ 3.2, 3.3, 3.5, 3.6, 3.7, 3.9, 3.11, 3.12, 3.15, 3.19)
 - New `modules.js` and `modules.css`: ten interactive module demonstrations with list, detail, create/edit, status changes, filters, validation, empty states and confirmations. Sample data seeded into the existing `ahz_v2` store (`DB.m`), persisted on refresh and restored by Reset demo data.
 - Cross-module links: consortium order creates a demo order; issuing stock against an order moves it to picking and packing; learners, tender and funding applications, employees, campaigns, bookings and programmes link to enterprises; clickable enterprise names open a cross-module profile.

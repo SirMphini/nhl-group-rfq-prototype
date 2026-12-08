@@ -165,3 +165,12 @@ footer .fine{border-top:1px solid var(--ink-5);padding-top:22px;font-size:12px;m
 @media(max-width:700px){footer .cols{grid-template-columns:1fr}}
 .newb{display:inline-block;margin-left:8px;font:500 10px Geist;letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#080808;padding:3px 8px;border-radius:3px;vertical-align:middle}
 .row2 .nt b{font-weight:600;color:inherit}.row2 .nt.pi{color:#7a5f00}.row2:hover .nt.pi{color:var(--accent)}
+/* light and grey interludes on the landing page */
+.sec.light.grey{background:#EDEDED}
+.sec.light .statusbox{background:#fff;border-color:#d6d6d0;border-left-color:var(--accent)}.sec.light .statusbox p{color:#121212}.sec.light .statusbox b{color:#7a5f00}
+.sec.light .rolec{border-color:#cfcfc9}.sec.light .roles{border-color:#cfcfc9}.sec.light .rolec p,.sec.light .rolec small,.sec.light .muted{color:#5C5C5C}
+.sec.light .rolec .go{color:#080808;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.sec.light .lbl b{color:#080808}
+.tbl.paper{background:#FAFAF7;color:#121212;border-radius:16px;padding:6px 22px}
+.tbl.paper th{color:#5C5C5C}.tbl.paper td,.tbl.paper th{border-color:#E4E4DE}.tbl.paper tbody tr:hover{background:#0000000a}
+.tbl.paper .tag.warn{color:#7a5f00;border-color:#e3c300;background:#fff6cc}

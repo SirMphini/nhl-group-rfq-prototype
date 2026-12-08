@@ -1,0 +1,40 @@
+/* Light theme for the console and checkout (html.light). Remaps the shared colour variables and
+   overrides the few hard-coded dark values. Yellow stays the only accent; yellow used as TEXT becomes dark gold for contrast. */
+.lg-l{display:none}html.light .lg-l{display:block}html.light .lg-d{display:none}
+html.light{--ink-0:#FFFFFF;--ink-1:#F6F6F3;--ink-2:#FFFFFF;--ink-3:#FFFFFF;--ink-4:#F1F1EE;--ink-5:#E0E0DB;--ink-6:#CACAC4;
+ --grey-1:#5C5C5C;--grey-2:#5C5C5C;--paper-1:#1A1A1A;--paper-0:#080808;--glass-05:#0000000A;--glass-07:#0000000F;--ok:#15803D;--bad:#B91C1C;--gold:#7A5F00}
+html.light body{background:var(--ink-1);color:#1A1A1A}
+html.light .side{background:#fff;border-right:1px solid var(--ink-5)}
+html.light .notice{background:#fff;color:#5C5C5C}
+html.light .hi,html.light .chk,html.light .steps li.done,html.light .nv:hover,html.light .nv.on,html.light .startbar b,html.light .subtabs button:hover,html.light .subtabs button.on,
+html.light .wsteps li.on,html.light .lessons li.cur,html.light .attc,html.light .tgt label,html.light .slot,html.light .btn--k{color:#1A1A1A}
+html.light .btn--k{border-color:var(--ink-6)}
+html.light input,html.light select,html.light textarea{color:#1A1A1A;background:#fff}
+html.light .btn:focus-visible{outline-color:#080808}
+html.light .nv.on{background:linear-gradient(90deg,#FED00433,transparent)}
+html.light .nv.on svg,html.light .wsteps li.done,html.light .cert small,html.light .prod .pr,html.light .eyebrow{color:var(--gold)}
+html.light .prod .ph{background:linear-gradient(160deg,#F1F1EE,#E4E4DF);color:var(--gold)}
+html.light .tag.warn{color:var(--gold);border-color:#E3C300;background:#FFF6CC}
+html.light .tag.ok{background:#DCFCE7;border-color:#86EFAC}
+html.light .tag.bad{background:#FEE2E2;border-color:#FCA5A5}
+html.light .demo-note{color:#4A3B00;background:#FFF8D6;border-color:#EBD36A}html.light .demo-note b{color:var(--gold)}
+html.light .statusbox{background:#fff;border-color:var(--ink-5);border-left-color:var(--accent)}html.light .statusbox b{color:var(--gold)}
+html.light .sw.on{outline-color:#080808}
+html.light .slot.req{background:#0000000A}html.light .slot.free{color:#5C5C5C}
+html.light .modal{background:#00000066}
+html.light .card .art{background:linear-gradient(160deg,#F1F1EE,#E4E4DF)}
+/* maps: no dark inversion in light mode */
+html.light .leaflet-tile-pane{filter:none}
+html.light .map,html.light .leaflet-container{background:#E9E9E4}
+html.light .leaflet-tooltip,html.light .leaflet-bar a{background:#fff;color:#1A1A1A;border-color:var(--ink-5)}
+html.light .leaflet-control-attribution{background:#ffffffd9!important;color:#5C5C5C!important}html.light .leaflet-control-attribution a{color:#5C5C5C!important}
+/* the WhatsApp phone mock-up stays dark, like the real app */
+html.light .phone{background:#111;border-color:#333}
+html.light .screen{color:#E9EDEF}html.light .screen input{color:#fff;background:#2A3942}
+html.light .log,html.light .notif pre{background:#111;color:#9FE3A1}
+/* theme switch */
+.themebtn{display:inline-flex;align-items:center;gap:8px}
+/* checkout page: white card on grey */
+html.light.co-page body{background:#EDEDED}
+html.light .co{background:#fff;border-color:#DADAD4;box-shadow:0 20px 50px -30px #0004}
+html.light .co .h{background:#FAFAF7}html.light .co .h b{color:#080808}

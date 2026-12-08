@@ -80,5 +80,5 @@ load();
 /* NHL Group credit. Set NHL_URL to the company website to make the logo open it in a new tab. */
 const NHL_URL='https://nhlgroup.co.za/';
 function nhlLink(h=44){const home=/app\.html|checkout\.html/.test(location.pathname)?'index.html':'#top';
- return `<a class="nhl" href="${NHL_URL||home}" ${NHL_URL?'target="_blank" rel="noopener"':''} aria-label="NHL Group"><img src="assets/nhl-logo.png" alt="NHL Group" style="height:${h}px"></a>`}
+ return `<a class="nhl" href="${NHL_URL||home}" ${NHL_URL?'target="_blank" rel="noopener"':''} aria-label="NHL Group"><img class="lg-d" src="assets/nhl-logo.png" alt="NHL Group" style="height:${h}px"><img class="lg-l" src="assets/nhl-logo-dark.png" alt="" aria-hidden="true" style="height:${h}px"></a>`}
 $$('[data-nhl]').forEach(el=>el.innerHTML=nhlLink(+el.dataset.nhl||44));

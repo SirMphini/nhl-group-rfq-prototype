@@ -110,8 +110,8 @@ function vOrdersView(){
  V.innerHTML=os.length?os.map(o=>{const by={};olines(o).forEach(l=>(by[l.vid]??=[]).push(l));
   return`<div class="panel"><div class="row" style="justify-content:space-between"><div><b class="disp" style="font-size:20px">${o.id}</b> <span class="tag">${o.ch}</span> <span class="tag ${o.stage?'ok':'warn'}">${STAGES[o.stage]}</span></div><b>${R(oTot(o))}</b></div>
   <div class="stepper" title="${STAGES[o.stage]}">${STAGES.map((s,i)=>`<i class="${i<=o.stage?'on':''}"></i>`).join('')}</div>
-  <p class="muted">${STAGES.map((s,i)=>i===o.stage?`<b style="color:#fff">${s}</b>`:s).join(' &rarr; ')}</p>
-  <div style="margin:10px 0">${Object.entries(by).map(([v,ls])=>`<div class="muted"><b style="color:#fff">${esc(vend(v).name)}</b>: ${ls.map(l=>`${l.qty} x ${esc(l.name)}`).join(', ')}</div>`).join('')}</div>
+  <p class="muted">${STAGES.map((s,i)=>i===o.stage?`<b class="hi">${s}</b>`:s).join(' &rarr; ')}</p>
+  <div style="margin:10px 0">${Object.entries(by).map(([v,ls])=>`<div class="muted"><b class="hi">${esc(vend(v).name)}</b>: ${ls.map(l=>`${l.qty} x ${esc(l.name)}`).join(', ')}</div>`).join('')}</div>
   <div class="row">${o.stage===0?`<a class="btn btn--y btn--s" href="checkout.html?order=${o.id}"><span class="btn__label">Pay now</span></a><span class="muted">Awaiting payment on hosted checkout</span>`
    :adm&&o.stage<5&&!dOfOrder(o.id).length?`<button class="btn btn--y btn--s" data-adv="${o.id}"><span class="btn__label">${o.stage===4?'Capture proof of delivery':'Mark: '+STAGES[o.stage+1]}</span></button>`:''}
    ${o.pay?`<span class="muted">Payment ref ${esc(o.pay.ref)}</span>`:''}${o.pod?`<span class="tag ok">Proof of delivery ${o.pod}</span>`:''}</div>
@@ -213,6 +213,8 @@ function confirmReset(){modal(`<h3 id="gtitle">Reset demo data?</h3><p class="mu
 function renderStart(){const b=$('#startbar');if(!b)return;if(sessionStorage.getItem('ahz_start')){b.innerHTML='';return}
  b.innerHTML=`<div class="startbar"><span><b>Start here.</b> Open the demo guide for a nine-step order-to-delivery journey, or switch role at the top right. Roles are demonstrations, not logins. All data is fictional.</span><span class="row"><button type="button" class="btn btn--y btn--s" id="sg"><span class="btn__label">Open demo guide</span></button><button type="button" class="btn btn--k btn--s" id="sd"><span class="btn__label">Dismiss</span></button></span></div>`;
  $('#sg').onclick=openGuide;$('#sd').onclick=()=>{sessionStorage.setItem('ahz_start','1');renderStart()}}
+function setTheme(t){document.documentElement.classList.toggle('light',t==='light');try{localStorage.setItem('ahz_theme',t)}catch(e){}const b=$('#themebtn');if(b){b.setAttribute('aria-pressed',t==='light');$('#themelbl').textContent=t==='light'?'Dark mode':'Light mode'}}
+$('#themebtn').onclick=()=>setTheme(document.documentElement.classList.contains('light')?'dark':'light');setTheme(document.documentElement.classList.contains('light')?'light':'dark');
 $('#guidebtn').onclick=openGuide;$('#resetbtn').onclick=confirmReset;
 $('#guide').addEventListener('click',e=>{if(e.target.id==='guide')closeModal()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#guide').classList.contains('on'))closeModal()});

@@ -154,6 +154,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .stepper{display:flex;gap:4px;margin:6px 0}
 .stepper i{height:6px;flex:1;border-radius:4px;background:var(--ink-5)}.stepper i.on{background:var(--accent)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hi{color:#fff}
 .muted{color:var(--grey-2);font-size:13px}
 /* phone */
 .phone{width:350px;max-width:100%;background:#000;border:1px solid var(--ink-6);border-radius:40px;padding:12px;box-shadow:0 20px 60px #000a}

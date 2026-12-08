@@ -26,6 +26,9 @@ Static site: plain HTML, CSS and vanilla JavaScript. No build step, no framework
 5. Enterprise names are clickable: the enterprise profile links that enterprise's records across modules.
 6. **Reset demo data** (console footer or guide) restores all sample data. It clears only this prototype's `ahz_` keys in this browser.
 
+## Appearance
+The console has a Light mode / Dark mode switch in the top bar (default dark). The checkout is light; the landing page alternates black, grey and white sections.
+
 ## Roles and perspectives
 Platform administrator, Vendor, Customer and Driver are demonstration roles (top right). Inside some modules a "View as" switch shows another perspective (mentor, learner, reviewer, employee, facility manager). None of these are logins or authentication.
 
