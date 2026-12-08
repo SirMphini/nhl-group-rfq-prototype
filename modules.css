@@ -1,0 +1,39 @@
+/* Styles for the ten additional module demonstrations */
+.side{overflow-y:auto;scrollbar-width:thin}
+@media(min-width:901px){.nv{padding:9px 14px}}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ink-6);text-underline-offset:3px}
+.linkbtn:hover{text-decoration-color:var(--accent)}
+.flabel{display:block;font:500 12px Geist;text-transform:uppercase;color:var(--grey-2);margin-bottom:6px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:20px}
+.mcard{border:1px solid var(--ink-5);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.mcard small{font:500 10.5px Geist;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-2)}
+.mcard h4{font:600 17px "Bai Jamjuree";letter-spacing:-.01em;margin:0}
+.mcard .row{margin-top:auto}
+.pbar{display:inline-block;width:110px;height:6px;border-radius:3px;background:var(--ink-5);vertical-align:middle;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);transition:width .6s var(--ease-out)}
+.wsteps{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.wsteps li{border:1px solid var(--ink-5);border-radius:99px;padding:6px 12px;font:500 12px Geist;color:var(--grey-2)}
+.wsteps li.on{border-color:var(--accent);color:#fff}.wsteps li.done{color:var(--accent)}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink-6);cursor:pointer}.sw.on{outline:2px solid #fff;outline-offset:2px}
+.wsite{border:1px solid var(--ink-5);border-radius:12px;overflow:hidden;background:#fff;color:#1a1a1a;font-family:Inter,sans-serif}
+.wbar{display:flex;gap:5px;align-items:center;padding:8px 10px;background:#eceff3}.wbar span{width:8px;height:8px;border-radius:50%;background:#c7ccd4}.wbar small{margin-left:8px;font-size:11px;color:#6b7280}
+.whead{display:flex;gap:12px;align-items:center;padding:22px 18px}.whead b{display:block;font:700 20px "Bai Jamjuree"}.whead small{opacity:.85}
+.wlogo{width:46px;height:46px;border-radius:10px;border:2px solid;display:grid;place-items:center;font:700 16px "Bai Jamjuree";flex:none}
+.wnav{display:flex;gap:14px;padding:10px 18px;border-bottom:1px solid #eee;font-size:13px;color:#444}
+.wbody{padding:14px 18px 20px;font-size:14px}.wbody h5{font:600 14px "Bai Jamjuree";margin:10px 0 4px}.wbody ul{padding-left:18px;margin:0}
+.wwa{display:inline-block;margin-top:8px;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600}
+.wsite--Retail .whead{justify-content:center;text-align:center;flex-direction:column}.wsite--Services .whead{background:#fff!important;color:#111!important;border-bottom:4px solid}
+.lessons{padding-left:20px;color:var(--grey-2);margin:10px 0}.lessons li.done{color:var(--ok)}.lessons li.cur{color:#fff;font-weight:600}
+.lesson{border:1px solid var(--ink-5);border-radius:10px;padding:16px;margin:12px 0}.lesson small{color:var(--grey-2)}.lesson h3{font-size:20px;margin:4px 0 8px;text-transform:none}
+fieldset.qz{border:1px solid var(--ink-5);border-radius:10px;padding:12px 14px;margin:10px 0}fieldset.qz legend{padding:0 6px;font-weight:600}
+.cert{border:2px solid var(--accent);border-radius:14px;padding:28px;text-align:center;background:radial-gradient(400px 200px at 50% 0,#FED00418,transparent)}
+.cert small{display:block;color:var(--accent);font:500 11px Geist;letter-spacing:.14em}.cert h3{margin:12px 0}.cert b{display:block;font:600 20px "Bai Jamjuree";margin:6px 0}
+.cal td,.cal th{min-width:110px}.cal td:first-child{min-width:190px}
+.slot{display:block;border-radius:6px;padding:4px 6px;margin:2px 0;font-size:12px;background:#FED00422;color:#fff;border:1px solid #FED00466}
+.slot small{display:block;color:var(--grey-2);font-size:10.5px}.slot.req{background:#ffffff0a;border-style:dashed;border-color:var(--ink-6)}
+.slot.free{background:none;border-color:transparent;color:var(--grey-2)}.slot.off{background:#f8717118;border-color:#f8717155;color:var(--bad)}
+.attc{width:34px;height:30px;border-radius:6px;border:1px solid var(--ink-6);background:none;color:#fff;cursor:pointer;font:600 12px Geist}
+.att-Present{background:#4ade8022;border-color:#4ade8066}.att-Absent{background:#f8717122;border-color:#f8717166}.att-Leave{background:#FED00422;border-color:#FED00466}
+.mh{font:500 11px Geist;letter-spacing:.16em;text-transform:uppercase;color:var(--grey-2);margin-bottom:10px}
+.plist{padding-left:18px;margin:0 0 6px;font-size:14px}.plist li{margin:4px 0}
+.mbox h4{margin-top:18px}

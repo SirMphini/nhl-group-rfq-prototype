@@ -2,42 +2,45 @@
 
 **PROTOTYPE STATUS.** This interactive prototype demonstrates selected workflows and proposed capabilities of the AutoHubZA Township Enterprise Digital Ecosystem. Certain functions use simulated data and services. Production integrations, backend infrastructure and security controls will be implemented during the contracted development programme.
 
-Static site (HTML, CSS, vanilla JS). No build step, no backend, no API keys. Fictional data and a simulated payment gateway only.
+Static site: plain HTML, CSS and vanilla JavaScript. No build step, no framework, no backend, no API keys. Fictional sample data only.
 
-## How to demonstrate (evaluator quick start)
-1. Open `index.html` (or the hosted link). Read the Prototype Status box, then use **Demonstration access** or **Start the guided demo**.
-2. In the console (`app.html`) press **Demo guide** for the nine-step order-to-delivery journey: place order, request delivery, dispatch review, assign driver, driver accept/reject, collect, in transit, complete with proof of delivery, confirm outcome.
-3. Roles (demonstration access, not authentication): Platform administrator, Vendor, Customer, Driver. Switch at the top right, or open `app.html?role=driver#delivery`.
-4. **Reset demo data** (console footer or guide) restores the sample data. It clears only this prototype's `ahz_` keys in this browser.
+## Launch
+- Hosted: GitHub Pages link for this repository.
+- Locally: `python3 -m http.server 8000` in this folder, then open http://localhost:8000 (geolocation needs HTTPS or localhost).
 
-## Pages and modules
-- `index.html`: overview, prototype status, demonstration access, RFQ coverage matrix (all 20 modules, honestly classified), proposed production architecture.
-- `app.html`: console with dashboard, enterprise onboarding, marketplace, WhatsApp-style assistant, orders, finance, delivery and logistics.
-- `checkout.html`: simulated hosted checkout (no real payment).
-- Source: `shared.js` (data layer and helpers), `app.js` (console), `delivery.js` (delivery module), `fx.js` (interaction effects), styles in `styles.css`, `lux.css`, `site.css`, `delivery.css`.
+## Evaluator walkthrough
+1. `index.html`: read **Prototype Status**, choose a role under **Demonstration access**, or press **Start the guided demo**.
+2. `app.html`: press **Demo guide**. It holds the nine-step order-to-delivery journey and shortcuts to the ten additional modules.
+3. Order to delivery: Marketplace (customer) > checkout (simulated) > Request delivery > Dispatch (admin) assigns a driver > Driver app accepts, collects, travels, completes with proof of delivery > customer tracks by reference.
+4. Ten additional modules (admin or vendor role), each with a list, detail, create/edit form, status changes, filters and validation:
+   - **3.2 Incubation**: enrol, assign mentor, goals and milestones, session log, programme and mentor dashboards (perspectives: Programme manager, Mentor).
+   - **3.3 Buying consortium**: create consortium, approve members, pool demand, compare supplier quotes, place a consolidated order (appears in Orders) with member allocation.
+   - **3.5 Website builder**: four-step wizard, template, colours, pages, contact details, live preview, publish/unpublish (simulated domain).
+   - **3.6 Learning**: catalogue, enrol, lessons, quiz, sample certificate (perspectives: Learner, Administrator).
+   - **3.7 Tenders**: sample opportunities, filters, eligibility checklist, saved list, application workspace, document checklist, deadline reminders, simulated submission.
+   - **3.9 Inventory**: warehouses, SKUs, receipts, issues (optionally against an order, which moves it to picking), transfers, adjustments with reasons, reorder alerts, valuation, movement log.
+   - **3.11 Funding**: directory, readiness checklist and matching, application wizard, applications, reviewer notes and sample statuses (perspectives: Applicant, Reviewer).
+   - **3.12 HR**: directory, add/edit/delete employees, leave request and approval, attendance grid, timesheet summary, illustrative payroll summary (perspectives: HR administrator, Employee).
+   - **3.15 Marketing**: campaign builder, segment, channels, content with SMS length counter, schedule, simulated run and metrics.
+   - **3.19 Facilities**: catalogue, 7-day availability calendar, booking with clash and hours checks, approval or rejection, usage log, maintenance status, utilisation and illustrative charges (perspectives: Requester, Facility manager).
+5. Enterprise names are clickable: the enterprise profile links that enterprise's records across modules.
+6. **Reset demo data** (console footer or guide) restores all sample data. It clears only this prototype's `ahz_` keys in this browser.
 
-## Delivery and logistics (summary)
-Customer request (from an order or standalone) with address search, browser geolocation after consent, map pins, route preview, fee; driver management; assign/reassign with recorded reasons; driver app (accept/decline, ordered status updates, consented location sharing, proof of delivery with synthetic data); customer tracking by reference; dispatch dashboard with KPIs calculated from the demo records, filters and CSV export; in-app demonstration notifications structured for later WhatsApp Business / SMS / email.
+## Roles and perspectives
+Platform administrator, Vendor, Customer and Driver are demonstration roles (top right). Inside some modules a "View as" switch shows another perspective (mentor, learner, reviewer, employee, facility manager). None of these are logins or authentication.
 
-## What is simulated or proposed (also labelled in the UI)
-- Payments, notifications, WhatsApp conversation and driver positions are simulated or browser-only. Device location is used only after explicit permission, only while the page is open, and is stored in this browser only.
-- ETA and routes come from a public demonstration routing service and are estimates. Map tiles (OpenStreetMap), address search (Nominatim) and routing (OSRM demo server) are called from the visitor's browser on user action; they are demo-grade and need no keys.
-- Role switching is demonstration access, not authentication. Production needs authentication, MFA, server-side authorisation and tenant isolation.
-- Not claimed and not implemented: live payment processing, official WhatsApp Business integration, real-time multi-user tracking, tenant isolation, server-side audit logging, backups, secure file storage.
-- Production dependencies (database, secure API, identity, object storage, payment gateway, WhatsApp Business Platform, maps/routing provider, SMS/email, Zoho/ERP/WMS) are listed on the overview page with status labels and are not connected here.
+## Sample data and persistence
+All businesses, people, prices, tenders, funders and records are fictional. Data is stored in the visitor's browser (localStorage key `ahz_v2`) and survives refresh until reset or cleared. Please do not enter real names, phone numbers, ID numbers, bank details or documents.
 
-## Data and security notes
-- Please use fictional data only. Do not enter real names, phone numbers, ID numbers, bank details or identity documents.
-- Records live in localStorage on the visitor's device. No secrets or credentials exist in this code. All user-controlled text is escaped before rendering.
+## RFQ coverage (overview page)
+All 20 modules are listed with one of: **Interactive demo**, **Partial demo**, **Proposed / not demonstrated**, plus a **Production integration required** note where relevant, and what is demonstrated versus not yet. Overview KPIs (console dashboard) are calculated from the sample records.
 
-## Deploy on GitHub Pages
-Push this folder to a repo, then Settings > Pages > Deploy from branch `main`, folder `/ (root)`. Geolocation needs HTTPS (provided by Pages) or localhost.
-RFQ clause 19 restricts use of AutoHubZA branding outside the procurement; consider a private or unlisted repo if possible.
+## Known limitations and production work still required
+- No backend, authentication, MFA, tenant isolation, audit logging, encryption, backups or secure file storage.
+- Simulated only: payments, WhatsApp/SMS/email, notifications, tender submission, funding decisions, payroll (no PAYE/UIF, no SARS submission), ad spend and publishing, website hosting and domains, driver positions unless the driver shares location.
+- Maps, address search and routing use public OpenStreetMap-based demonstration services (OSM tiles, Nominatim, OSRM demo server); not suitable for production scale.
+- Production integrations still required: payment gateway, official WhatsApp Business Platform, SMS/email, identity and CIPC/SARS verification, authorised tender feeds, funder systems, payroll, ERP/WMS, Zoho, maps/routing provider, hosting and domains, calendar/video meetings.
+- isiZulu strings are placeholders awaiting native-speaker review. Brand imagery from Higgsfield (design skill) is not used.
 
-## Run locally
-`python3 -m http.server 8000` and open http://localhost:8000
-
-## Other notes
-- isiZulu strings are placeholders: have a competent native speaker review them before claiming multilingual readiness.
-- Imagery: the design skill calls for Higgsfield images; none are used here (type, live UI and motion instead).
-- See `CHANGELOG.md` for the amendment change log.
+## Files
+`index.html`, `app.html`, `checkout.html`; scripts `shared.js` (data layer), `fx.js` (effects), `delivery.js` (delivery), `modules.js` (ten additional modules), `app.js` (console); styles `styles.css`, `lux.css`, `site.css`, `delivery.css`, `modules.css`; `assets/`. See `CHANGELOG.md`.

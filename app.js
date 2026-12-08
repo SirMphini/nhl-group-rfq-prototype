@@ -1,9 +1,11 @@
 /* AutoHubZA prototype console. Data layer is in shared.js (localStorage stands in for the API/database). */
 const TABS=[['overview','Dashboard','chart',['admin','vendor']],['onboarding','Onboarding','users',['admin']],['market','Marketplace','store',['admin','vendor','customer']],
- ['whatsapp','WhatsApp','chat',['admin','customer']],['orders','Orders','box',['admin','vendor','customer']],['finance','Finance','card',['admin','vendor']],['delivery','Delivery &amp; Logistics','truck',['admin','vendor','customer','driver']]];
+ ['whatsapp','WhatsApp','chat',['admin','customer']],['orders','Orders','box',['admin','vendor','customer']],['finance','Finance','card',['admin','vendor']],['delivery','Delivery &amp; Logistics','truck',['admin','vendor','customer','driver']],
+ ['incubation','Incubation','sprout',['admin','vendor']],['consortium','Buying consortium','link',['admin','vendor']],['website','Website builder','globe',['admin','vendor']],['learning','Learning','book',['admin','vendor']],['tenders','Tenders','brief',['admin','vendor']],['inventory','Inventory','layers',['admin','vendor']],['funding','Funding','coins',['admin','vendor']],['hr','Human resources','idcard',['admin','vendor']],['marketing','Marketing','mega',['admin','vendor']],['facilities','Facilities','build',['admin','vendor']]];
+const MODTABS=['incubation','consortium','website','learning','tenders','inventory','funding','hr','marketing','facilities'];
 const ROLES=[['admin','Platform admin'],['vendor','Vendor'],['customer','Customer'],['driver','Driver']];
-const ROLEINFO={admin:'Dashboard, onboarding approvals, orders, finance and the delivery dispatch board. Assign drivers and review sample KPIs.',vendor:'Your catalogue, orders and settlements, and the deliveries collected from your collection point.',customer:'Browse the marketplace, order on the WhatsApp-style assistant, pay on the simulated checkout, request and track a delivery.',driver:'Accept or decline assignments, update delivery stages, share location with consent and capture proof of delivery (synthetic data).'};
-const TITLES={overview:'Dashboard',onboarding:'Enterprise onboarding',market:'Multi-vendor marketplace',whatsapp:'WhatsApp Business',orders:'Order management',finance:'Finance and settlements',delivery:'Delivery and logistics'};
+const ROLEINFO={admin:'Dashboard, onboarding, orders, finance and delivery dispatch, plus the ten additional modules (incubation to facilities). Assign drivers and review sample KPIs.',vendor:'Your catalogue, orders, settlements and deliveries, plus the enterprise modules: incubation, consortium, website, learning, tenders, inventory, funding, HR, marketing and facilities.',customer:'Browse the marketplace, order on the WhatsApp-style assistant, pay on the simulated checkout, request and track a delivery.',driver:'Accept or decline assignments, update delivery stages, share location with consent and capture proof of delivery (synthetic data).'};
+const TITLES={overview:'Dashboard',onboarding:'Enterprise onboarding',market:'Multi-vendor marketplace',whatsapp:'WhatsApp Business',orders:'Order management',finance:'Finance and settlements',delivery:'Delivery and logistics',incubation:'Incubation and mentorship',consortium:'Buying consortium',website:'Website builder',learning:'Learning management',tenders:'Market access and tenders',inventory:'Inventory and warehouses',funding:'Funding access',hr:'Human resources',marketing:'Digital marketing',facilities:'Shared facilities and assets'};
 let tab=(location.hash||'#overview').slice(1),cart=JSON.parse(sessionStorage.getItem('ahz_cart')||'[]'),cat='All';
 const V=$('#view');
 const comm=()=>DB.comm??COMM;
@@ -24,10 +26,10 @@ function shell(){
  $('#cartbtn').style.display=['vendor','driver'].includes(DB.role)?'none':'';
 }
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const r=e.target.closest('[data-role]');if(r){DB.role=r.dataset.role;save(true);go(tab)}});
-function render(){shell();if(tab!=='delivery')dvStopAll();({overview:vOverview,onboarding:vOnboarding,market:vMarket,whatsapp:vWhatsApp,orders:vOrdersView,finance:vFinance,delivery:vDelivery})[tab]();initFx(V);drawCart();countKpis()}
+function render(){shell();if(tab!=='delivery')dvStopAll();({overview:vOverview,onboarding:vOnboarding,market:vMarket,whatsapp:vWhatsApp,orders:vOrdersView,finance:vFinance,delivery:vDelivery,incubation:vInc,consortium:vCons,website:vWeb,learning:vLms,tenders:vTen,inventory:vInv,funding:vFund,hr:vHr,marketing:vMkt,facilities:vFac})[tab]();initFx(V);drawCart();countKpis()}
 function countKpis(){if(REDUCE)return;$$('.kpi b').forEach(el=>{const t=el.textContent.trim(),m=t.match(/^(R?)([\d\s .,]+)$/);if(!m)return;const end=parseFloat(m[2].replace(/[\s ]/g,'').replace(',','.'));if(!isFinite(end))return;const st=performance.now(),f=x=>{const p=Math.min((x-st)/1200,1),v=end*(1-Math.pow(1-p,3));if(p<1){el.textContent=m[1]?R(Math.round(v)):Math.round(v);requestAnimationFrame(f)}else el.textContent=t};requestAnimationFrame(f)})}
 function onSync(){const keep=document.activeElement;load();shell();drawCart();
- if(tab==='onboarding')drawEnts();else if(tab==='whatsapp'){}else if(tab==='delivery')dvSync();else render();checkPaid()}
+ if(tab==='onboarding')drawEnts();else if(tab==='whatsapp'){}else if(tab==='delivery')dvSync();else if(MODTABS.includes(tab)){}else render();checkPaid()}
 bc&&(bc.onmessage=onSync);addEventListener('storage',e=>{if(e.key==='ahz_v2')onSync()});addEventListener('hashchange',()=>go(location.hash.slice(1)||'overview'));
 
 /* ---------- dashboard ---------- */
@@ -41,6 +43,7 @@ function vOverview(){
  <div class="g2">${vendor?'':`<div class="panel"><h4>Enterprises by province</h4>${bars(pc,Math.max(1,...pc.map(x=>x[1])))}</div>`}
  <div class="panel"><h4>Orders by stage</h4>${bars(sc,Math.max(1,...sc.map(x=>x[1])))}</div></div>
  ${vendor?'':`<div class="panel"><h4>Impact reporting</h4><div class="row"><span class="tag warn">Self-reported</span><span>${jobs} jobs created or sustained across ${DB.ents.length} enterprises</span></div><p class="muted" style="margin-top:8px">RFQ section 9 requires verified and self-reported outcomes to be reported separately. In production, verification evidence is attached per enterprise and only then moves a figure into the verified column.</p></div>`}
+ ${vendor?'':mdKpiHtml()}
  ${dvKpiHtml()}
  <div class="panel"><h4>Recent orders</h4><div class="tbl"><table><thead><tr><th>Order</th><th>Channel</th><th>Value</th><th>Stage</th></tr></thead><tbody>${os.slice(0,6).map(o=>`<tr><td>${o.id}</td><td>${o.ch}</td><td>${R(oTot(o))}</td><td><span class="tag ${o.stage?'ok':'warn'}">${STAGES[o.stage]}</span></td></tr>`).join('')||'<tr><td colspan="4" class="muted">No orders yet.</td></tr>'}</tbody></table></div></div>`}
 
@@ -68,7 +71,7 @@ function vOnboarding(){
   if(r.length<3||!PROV.includes(r[2])||DB.ents.some(e=>norm(e.name)===norm(r[0]))){skip++;return}addEnt(r[0],r[1]||'Other',r[2],45,'');ok++});save();drawEnts();toast(`Imported ${ok}, skipped ${skip} (duplicates or invalid rows)`)};
 }
 function addEnt(name,ind,prov,score,reg){const e={id:`AHZ-${CODE[prov]}-${String(DB.nextE++).padStart(6,'0')}`,name,ind,prov,status:'Pending approval',score,jobs:0,reg,ts:Date.now()};DB.ents.unshift(e);return e}
-function drawEnts(){const t=$('#ents');if(!t)return;t.innerHTML=DB.ents.slice(0,10).map(e=>`<tr><td><small>${e.id}</small></td><td>${esc(e.name)}<br><small class="muted">${esc(e.ind)}, ${e.prov}</small></td><td>${e.score}</td><td><span class="tag ${e.status==='Approved'?'ok':'warn'}">${e.status}</span></td><td>${e.status!=='Approved'?`<button class="btn btn--k btn--s" data-ap="${e.id}"><span class="btn__label">Approve</span></button>`:''}</td></tr>`).join('');
+function drawEnts(){const t=$('#ents');if(!t)return;t.innerHTML=DB.ents.slice(0,10).map(e=>`<tr><td><small>${e.id}</small></td><td><button type="button" class="linkbtn" data-ent="${esc(e.id)}">${esc(e.name)}</button><br><small class="muted">${esc(e.ind)}, ${e.prov}</small></td><td>${e.score}</td><td><span class="tag ${e.status==='Approved'?'ok':'warn'}">${e.status}</span></td><td>${e.status!=='Approved'?`<button class="btn btn--k btn--s" data-ap="${e.id}"><span class="btn__label">Approve</span></button>`:''}</td></tr>`).join('');
  $$('[data-ap]').forEach(b=>b.onclick=()=>{DB.ents.find(e=>e.id===b.dataset.ap).status='Approved';save();drawEnts();toast('Enterprise approved. Approval is logged in the audit trail.')})}
 async function runOnboard(){
  const v=id=>$('#'+id).value.trim(),name=v('n'),idn=v('idn'),rg=v('rg'),docs=$$('.doc').filter(d=>d.checked).map(d=>d.value);
@@ -198,9 +201,11 @@ function openGuide(){const own=DB.deliveries.find(d=>!d.seed);
  <p class="muted">Start here. This is an interactive prototype with fictional data and simulated services. Roles are demonstration access, not user accounts or authentication. Please do not enter real personal data.</p>
  <h4>Roles you can try</h4><div class="rg">${ROLES.map(r=>`<div><b>${r[1]}</b><p>${esc(ROLEINFO[r[0]])}</p><button type="button" class="btn btn--k btn--s" data-jump="${r[0]}"><span class="btn__label">Switch to ${r[1]}</span></button></div>`).join('')}</div>
  <h4>Guided demo: order to delivery in nine steps</h4><ol class="jr">${JOURNEY.map((j,i)=>`<li><div><b>${j[0]}</b> <small>${j[1]}</small><small>${j[2]}</small></div><button type="button" class="btn btn--y btn--s" data-step="${i}"><span class="btn__label">Open</span></button></li>`).join('')}</ol>
+ <h4>Ten more RFQ modules (administrator view)</h4><div class="row">${TABS.filter(t=>MODTABS.includes(t[0])).map(t=>`<button type="button" class="btn btn--k btn--s" data-mod="${t[0]}"><span class="btn__label">${t[1]}</span></button>`).join('')}</div>
  <h4>Demo data</h4><p class="muted" style="margin-bottom:10px">Everything you create is stored in this browser only. To start again, reset the demonstration data.</p><button type="button" class="btn btn--k btn--s" id="gr"><span class="btn__label">Reset demo data</span></button>`);
  $('#gx').onclick=closeModal;$('#gr').onclick=confirmReset;
  $$('[data-jump]',$('#gbox')).forEach(b=>b.onclick=()=>jump(b.dataset.jump,{admin:'overview',vendor:'orders',customer:'market',driver:'delivery'}[b.dataset.jump]));
+ $$('[data-mod]',$('#gbox')).forEach(b=>b.onclick=()=>jump('admin',b.dataset.mod));
  $$('[data-step]',$('#gbox')).forEach(b=>b.onclick=()=>{const j=JOURNEY[+b.dataset.step];if(+b.dataset.step===8&&own)DV.trk=own.ref;jump(j[3],j[4],j[5])})}
 function confirmReset(){modal(`<h3 id="gtitle">Reset demo data?</h3><p class="muted" style="margin:10px 0 18px">This clears only the demonstration data this prototype stores in this browser: orders, deliveries, drivers, notifications, cart and settings. It does not affect any production system or other websites. Role switching is not authentication.</p>
  <div class="row"><button type="button" class="btn btn--y btn--s" id="gy"><span class="btn__label">Yes, reset demo data</span></button><button type="button" class="btn btn--k btn--s" id="gx"><span class="btn__label">Cancel</span></button></div>`);

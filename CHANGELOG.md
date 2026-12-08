@@ -1,4 +1,16 @@
-# Change log: prototype amendment (evaluator clarity and technical credibility)
+# Change log
+
+## Missing modules build (RFQ 3.2, 3.3, 3.5, 3.6, 3.7, 3.9, 3.11, 3.12, 3.15, 3.19)
+- New `modules.js` and `modules.css`: ten interactive module demonstrations with list, detail, create/edit, status changes, filters, validation, empty states and confirmations. Sample data seeded into the existing `ahz_v2` store (`DB.m`), persisted on refresh and restored by Reset demo data.
+- Cross-module links: consortium order creates a demo order; issuing stock against an order moves it to picking and packing; learners, tender and funding applications, employees, campaigns, bookings and programmes link to enterprises; clickable enterprise names open a cross-module profile.
+- In-module perspectives (mentor, learner, reviewer, employee, facility manager) labelled as demonstrations, not logins.
+- Console: ten navigation entries (sidebar now scrolls), Demo guide shortcuts to each module, ecosystem KPIs on the dashboard computed from sample records (registrations, active vendors, orders, inventory alerts, programme participants, course completions, open tenders, funding applications, headcount, campaign conversions, facility utilisation).
+- Overview: RFQ coverage matrix rebuilt with Interactive demo / Partial demo / Proposed / not demonstrated, a Production integration required note, and demonstrated versus not-yet text per module; "Newly added" markers on the ten new modules. Hero and role descriptions updated.
+- Security: all user-entered text is escaped before rendering; no external services, keys or real personal data added.
+- Files changed: `modules.js` (new), `modules.css` (new), `app.js`, `app.html`, `shared.js` (icons), `index.html`, `site.css`, `README.md`, `CHANGELOG.md`.
+- Tests run (headless Chrome): a walkthrough of all ten modules' main workflows, persistence after reload, dashboard KPIs, enterprise profile, reset; regression of WhatsApp order and simulated checkout, onboarding, full order-to-delivery journey, guide navigation; landing matrix (20 rows, 10 newly added, no prohibited claims); 390 px layout check of all ten modules (no horizontal overflow). No console errors.
+
+## Earlier: prototype amendment (evaluator clarity and technical credibility)
 
 Scope: targeted amendments to the existing HTML / CSS / vanilla JS prototype, per "NHL Group AutoHubZA Prototype Amendment Brief". No module, storage key or navigation entry was removed. A backup of the previous version is kept outside the project folder (`nhl-group-rfq-prototype-BACKUP-before-amendment.zip`) and in git history.
 
