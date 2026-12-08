@@ -201,3 +201,13 @@ footer .fine{border-top:1px solid var(--ink-5);padding-top:22px;font-size:12px;m
 .cgrid small{font:500 10.5px Geist;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-2)}.cgrid b{font:600 18px "Bai Jamjuree";color:#fff;word-break:break-word}
 footer .cols{grid-template-columns:1.3fr 1fr 1fr 1fr}
 @media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}@media(max-width:600px){footer .cols{grid-template-columns:1fr}}
+.svc3.four{grid-template-columns:repeat(4,1fr)}@media(max-width:1100px){.svc3.four{grid-template-columns:1fr 1fr}}@media(max-width:700px){.svc3.four{grid-template-columns:1fr}}
+.plinks{list-style:none;padding:0!important}.plinks li{border-top:1px solid var(--ink-5)}.plinks a{display:flex;justify-content:space-between;align-items:center;padding:9px 0;text-decoration:none;color:var(--paper-1);transition:color .3s,padding-left .4s var(--ease-out)}.plinks a:hover{color:var(--accent);padding-left:6px}
+.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:36px}
+.goal{background:#fff;border:1px solid #dcdcd6;border-radius:14px;padding:20px}.goal small{font:500 11px Geist;letter-spacing:.14em;color:#7a5f00}.goal h4{font:600 19px "Bai Jamjuree";margin:8px 0;color:#121212}.goal p{font-size:14px;color:#3a3a3a}.goal b{font-weight:600}
+.ch{font-size:clamp(22px,2.4vw,32px);text-transform:none;margin-bottom:20px;max-width:700px}
+.enq{max-width:900px}.enq .muted{max-width:520px}
+.mh2{font:500 11px Geist;letter-spacing:.16em;text-transform:uppercase;color:#5C5C5C;margin:50px 0 0}
+.devc{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:30px;padding-top:20px;border-top:1px solid #d6d6d0;font-size:15px}
+.devc span{font:500 11px Geist;letter-spacing:.14em;text-transform:uppercase;color:#5C5C5C}.devc a{color:#121212;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.enq .err{color:#f87171;font-size:14px;margin-top:10px}.enq .okmsg{color:#4ade80;font-size:14px;margin-top:10px}

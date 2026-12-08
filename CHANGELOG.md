@@ -1,5 +1,9 @@
 # Change log
 
+## Landing: About is now about AutoHubZA; NHL Group shown as the developer
+- About AutoHubZA (mission, who it connects, industries, footprint; from the RFQ), What the platform offers (four pillars linking into the demo modules), Our goals (each RFQ objective and how the platform measures it), Contact AutoHubZA (demonstration enquiry form: validates, sends and stores nothing; official contact details to be confirmed with AutoHubZA).
+- NHL Group moved to a compact "Built by NHL Group" developer section with its products and developer contact details. The NHL services section was removed.
+
 ## About NHL Group, services, work and contact (landing page)
 - New sections: About NHL Group (white), What we do (black), Our work (grey), Contact (inside the closing section). Navigation gains About and Contact; footer gains a Contact column and the registration number.
 - Content taken from nhlgroup.co.za (company description, Reg. No. 2024/417820/07, three service areas, five listed products and builds, public phone, email and WhatsApp). Nothing invented: no founding year, team names or address, because the company site does not state them.
